@@ -1,0 +1,31 @@
+# Dependencies and virtualenvs
+node_modules/
+.venv/
+venv/
+
+# Build output
+dist/
+.vite/
+
+# Python caches
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Logs and OS cruft
+*.log
+.DS_Store
+
+# Secrets
+.env
+.env.*
+
+# Browser / Playwright caches, videos and traces
+ms-playwright/
+.cache/
+playwright-report/
+test-results/
+*.webm
+*.mp4
+*.zip
+*.tar.gz

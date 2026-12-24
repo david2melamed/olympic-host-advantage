@@ -1,0 +1,2499 @@
+{
+  "harness": "qa-olympics",
+  "startedAt": "2026-12-24T07:07:43.013Z",
+  "mode": "full",
+  "options": {
+    "dist": "/workspace/olympic-host-advantage/app/dist",
+    "artifacts": "/workspace/olympic-host-advantage/qa-artifacts"
+  },
+  "overall": "PASS",
+  "gates": {
+    "data-truth": {
+      "status": "PASS",
+      "checks": [
+        {
+          "label": "host dataset found",
+          "ok": true,
+          "detail": "/workspace/olympic-host-advantage/data-pipeline/olympics.json"
+        },
+        {
+          "label": "host dataset exposes games[] (olympics.json) or hosts[] (olympic_hosts.json)",
+          "ok": true,
+          "detail": "/workspace/olympic-host-advantage/data-pipeline/olympics.json"
+        },
+        {
+          "label": "dataset schema: games",
+          "ok": true,
+          "detail": "/workspace/olympic-host-advantage/data-pipeline/olympics.json"
+        },
+        {
+          "label": "host ids are unique (season disambiguates 1924/1980/1984)",
+          "ok": true
+        },
+        {
+          "label": "host schema has id, year, season, city, country, gold, t_0, t_minus_1",
+          "ok": true
+        },
+        {
+          "label": "stats_summary.json found",
+          "ok": true,
+          "detail": "/workspace/olympic-host-advantage/stats_summary.json"
+        },
+        {
+          "label": "total hosts = 55",
+          "ok": true,
+          "detail": "computed 55"
+        },
+        {
+          "label": "gold all hosts recomputed from hosts == stats_summary",
+          "ok": true,
+          "detail": "hosts: 46/53, stats: 46/53"
+        },
+        {
+          "label": "gold since 1992 recomputed from hosts == stats_summary",
+          "ok": true,
+          "detail": "hosts: 19/19, stats: 19/19"
+        },
+        {
+          "label": "silver all hosts recomputed from hosts == stats_summary",
+          "ok": true,
+          "detail": "hosts: 38/53, stats: 38/53"
+        },
+        {
+          "label": "bronze all hosts recomputed from hosts == stats_summary",
+          "ok": true,
+          "detail": "hosts: 33/53, stats: 33/53"
+        },
+        {
+          "label": "bronze since 1992 recomputed from hosts == stats_summary",
+          "ok": true,
+          "detail": "hosts: 9/19, stats: 9/19"
+        },
+        {
+          "label": "total medals all hosts recomputed from hosts == stats_summary",
+          "ok": true,
+          "detail": "hosts: 48/53, stats: 48/53"
+        },
+        {
+          "label": "summer gold recomputed from hosts == stats_summary",
+          "ok": true,
+          "detail": "hosts: 26/29, stats: 26/29"
+        },
+        {
+          "label": "winter gold recomputed from hosts == stats_summary",
+          "ok": true,
+          "detail": "hosts: 20/24, stats: 20/24"
+        },
+        {
+          "label": "headline.all_games agrees",
+          "ok": true,
+          "detail": "headline 46/53, computed 46/53"
+        },
+        {
+          "label": "headline.since_1992 agrees",
+          "ok": true,
+          "detail": "headline 19/19, computed 19/19"
+        },
+        {
+          "label": "data-pipeline/olympics.json agrees with olympic_hosts.json (home + before, all hosts)",
+          "ok": true
+        },
+        {
+          "label": "luck slice all|include|prev|gold|count == recomputed",
+          "ok": true,
+          "detail": "slice 46/4/3 of 53, recomputed 46/4/3 of 53"
+        },
+        {
+          "label": "luck slice all|exclude|prev|gold|count == recomputed",
+          "ok": true,
+          "detail": "slice 43/4/3 of 50, recomputed 43/4/3 of 50"
+        },
+        {
+          "label": "luck slice summer|include|prev|gold|count == recomputed",
+          "ok": true,
+          "detail": "slice 26/2/1 of 29, recomputed 26/2/1 of 29"
+        },
+        {
+          "label": "luck slice winter|include|prev|gold|count == recomputed",
+          "ok": true,
+          "detail": "slice 20/2/2 of 24, recomputed 20/2/2 of 24"
+        },
+        {
+          "label": "luck slice all|include|prev|silver|count == recomputed",
+          "ok": true,
+          "detail": "slice 38/5/10 of 53, recomputed 38/5/10 of 53"
+        },
+        {
+          "label": "luck slice all|include|prev|bronze|count == recomputed",
+          "ok": true,
+          "detail": "slice 33/9/11 of 53, recomputed 33/9/11 of 53"
+        },
+        {
+          "label": "luck slice all|include|prev|total|count == recomputed",
+          "ok": true,
+          "detail": "slice 48/0/5 of 53, recomputed 48/0/5 of 53"
+        },
+        {
+          "label": "luck trials = 10000",
+          "ok": true,
+          "detail": "got 10000"
+        },
+        {
+          "label": "exactly 6 luck slices are \"could-be-luck\", all Winter bronze",
+          "ok": true,
+          "detail": "got 6: winter|exclude|prev|bronze|share, winter|exclude|surrounding|bronze|count, winter|exclude|surrounding|bronze|share, winter|include|prev|bronze|share, winter|include|surrounding|bronze|count, winter|include|surrounding|bronze|share"
+        },
+        {
+          "label": "every \"could-be-luck\" slice is Winter bronze",
+          "ok": true,
+          "detail": "winter|exclude|prev|bronze|share, winter|exclude|surrounding|bronze|count, winter|exclude|surrounding|bronze|share, winter|include|prev|bronze|share, winter|include|surrounding|bronze|count, winter|include|surrounding|bronze|share"
+        },
+        {
+          "label": "all 96 luck verdicts match p thresholds (<0.01 / <0.05 / else)",
+          "ok": true
+        },
+        {
+          "label": "\"Didn't compete\" absence labels on exactly 6 host entries (1900/1936S/1976/1980 after, 1984 before, 1936W after)",
+          "ok": true,
+          "detail": "got 6: 1900-summer|absent-after, 1936-summer|absent-after, 1976-summer|absent-after, 1980-summer|absent-after, 1984-summer|absent-before, 1936-winter|absent-after"
+        },
+        {
+          "label": "\"Didn't compete\" labels agree with competed=false on before/after snapshots",
+          "ok": true
+        },
+        {
+          "label": "China 2008 judged sportSplit 2004 → 2008 = 14 → 34",
+          "ok": true,
+          "detail": "got 14 → 34"
+        },
+        {
+          "label": "China judged medals 2004 → 2008 → 2012 = 14 → 34 → 27",
+          "ok": true,
+          "detail": "finding says 14 → 34 → 27"
+        },
+        {
+          "label": "China objective medals 2004 → 2008 → 2012 = 12 → 16 → 27",
+          "ok": true,
+          "detail": "finding says 12 → 16 → 27"
+        },
+        {
+          "label": "brief fact: headline gold = 46 of 53",
+          "ok": true
+        },
+        {
+          "label": "brief fact: gold since 1992 = 19 of 19",
+          "ok": true
+        },
+        {
+          "label": "brief fact: Paris 2024 gold before→home = 10 → 16",
+          "ok": true
+        },
+        {
+          "label": "brief fact: Paris 2024 medals before→home = 33 → 64",
+          "ok": true
+        },
+        {
+          "label": "brief fact: Milano Cortina 2026 gold before→home = 2 → 10",
+          "ok": true
+        },
+        {
+          "label": "brief fact: Milano Cortina 2026 medals before→home = 17 → 30",
+          "ok": true
+        },
+        {
+          "label": "brief fact: Montreal 1976 home golds = 0",
+          "ok": true
+        }
+      ],
+      "failures": []
+    },
+    "static-server": {
+      "status": "PASS",
+      "checks": [
+        {
+          "label": "dist/index.html exists",
+          "ok": true,
+          "detail": "/workspace/olympic-host-advantage/app/dist"
+        },
+        {
+          "label": "GET / → 200 text/html",
+          "ok": true,
+          "detail": "200 text/html; charset=utf-8"
+        },
+        {
+          "label": "missing asset → 404 (no SPA fallback)",
+          "ok": true,
+          "detail": "status 404"
+        },
+        {
+          "label": "missing route → 404 (no SPA fallback)",
+          "ok": true,
+          "detail": "status 404"
+        },
+        {
+          "label": "path traversal blocked",
+          "ok": true,
+          "detail": "status 404"
+        },
+        {
+          "label": "referenced asset ./assets/index-BdqOlMDa.js → 200",
+          "ok": true,
+          "detail": "status 200"
+        },
+        {
+          "label": "MIME for ./assets/index-BdqOlMDa.js = text/javascript; charset=utf-8",
+          "ok": true,
+          "detail": "got text/javascript; charset=utf-8"
+        },
+        {
+          "label": "referenced asset ./assets/index-DIgTvTSa.css → 200",
+          "ok": true,
+          "detail": "status 200"
+        },
+        {
+          "label": "MIME for ./assets/index-DIgTvTSa.css = text/css; charset=utf-8",
+          "ok": true,
+          "detail": "got text/css; charset=utf-8"
+        },
+        {
+          "label": "/data/olympics.json served",
+          "ok": true,
+          "detail": "status 200"
+        }
+      ],
+      "failures": []
+    },
+    "health:desktop-1440x900": {
+      "status": "PASS",
+      "checks": [
+        {
+          "label": "desktop-1440x900: / returns HTTP 200",
+          "ok": true,
+          "detail": "status 200"
+        },
+        {
+          "label": "desktop-1440x900 load: <canvas> renders with non-zero bounding box",
+          "ok": true
+        },
+        {
+          "label": "desktop-1440x900 load: canvas has a live WebGL context (or declared fallback)",
+          "ok": true,
+          "detail": "[{\"w\":1440,\"h\":900,\"bw\":1440,\"bh\":900,\"gl\":true,\"hidden\":false}]"
+        },
+        {
+          "label": "desktop-1440x900 load: 0 horizontal overflow",
+          "ok": true
+        },
+        {
+          "label": "desktop-1440x900 load: 0 clipped text",
+          "ok": true
+        },
+        {
+          "label": "desktop-1440x900 load: 0 overlapping primary controls",
+          "ok": true
+        },
+        {
+          "label": "desktop-1440x900 load: 0 primary controls off-screen horizontally",
+          "ok": true
+        },
+        {
+          "label": "desktop-1440x900 end: <canvas> renders with non-zero bounding box",
+          "ok": true
+        },
+        {
+          "label": "desktop-1440x900 end: canvas has a live WebGL context (or declared fallback)",
+          "ok": true,
+          "detail": "[{\"w\":1440,\"h\":900,\"bw\":1440,\"bh\":900,\"gl\":true,\"hidden\":false}]"
+        },
+        {
+          "label": "desktop-1440x900 end: 0 horizontal overflow",
+          "ok": true
+        },
+        {
+          "label": "desktop-1440x900 end: 0 clipped text",
+          "ok": true
+        },
+        {
+          "label": "desktop-1440x900 end: 0 overlapping primary controls",
+          "ok": true
+        },
+        {
+          "label": "desktop-1440x900 end: 0 primary controls off-screen horizontally",
+          "ok": true
+        },
+        {
+          "label": "desktop-1440x900: 0 console.error",
+          "ok": true
+        },
+        {
+          "label": "desktop-1440x900: 0 uncaught page errors",
+          "ok": true
+        },
+        {
+          "label": "desktop-1440x900: 0 failed network requests",
+          "ok": true
+        },
+        {
+          "label": "desktop-1440x900: 0 WebGL fatal errors",
+          "ok": true
+        }
+      ],
+      "failures": []
+    },
+    "ui-data:desktop-1440x900": {
+      "status": "PASS",
+      "checks": [
+        {
+          "label": "desktop-1440x900: headline shows \"46 of 53\"",
+          "ok": true,
+          "detail": "headline text: \"Yes. 46 of 53 hosts won more gold at home. Yes. 46 of 53 hosts won more gold at home.\""
+        },
+        {
+          "label": "desktop-1440x900: no headline drift vs \"of 53\"",
+          "ok": true
+        },
+        {
+          "label": "desktop-1440x900: stat-since-1992 shows \"19 of 19\"",
+          "ok": true,
+          "detail": "text: \"YES·19 OF 19 SINCE 1992\""
+        },
+        {
+          "label": "desktop-1440x900: Summer headline consistent with 26 of 29",
+          "ok": true,
+          "detail": "counts on page: 9 of 9, 26 of 29"
+        },
+        {
+          "label": "desktop-1440x900: Winter headline consistent with 20 of 24",
+          "ok": true,
+          "detail": "counts on page: 10 of 10, 20 of 24"
+        },
+        {
+          "label": "desktop-1440x900: select Paris 2024 from medal wall",
+          "ok": true
+        },
+        {
+          "label": "desktop-1440x900: Paris 2024 is the selected host",
+          "ok": true,
+          "detail": "selected text: All Countries ▾ All Countries. Now showing Paris 2024  2024-summer"
+        },
+        {
+          "label": "desktop-1440x900: Paris 2024 before gold readout = 10",
+          "ok": true,
+          "detail": "readout-before: \"NORMAL GAMES (AWAY) · 2020 10 GOLD 12 SILVER 11 BRONZE 33 TOTAL\""
+        },
+        {
+          "label": "desktop-1440x900: Paris 2024 home gold readout = 16",
+          "ok": true,
+          "detail": "readout-home: \"HOSTING AT HOME · 2024 16 GOLD 26 SILVER 22 BRONZE 64 TOTAL +60% GOLD · 1.6×\""
+        },
+        {
+          "label": "desktop-1440x900: select Milano Cortina 2026 from medal wall",
+          "ok": true
+        },
+        {
+          "label": "desktop-1440x900: Milano Cortina 2026 is the selected host",
+          "ok": true,
+          "detail": "selected text: Milano 2026 ▾ All Countries. Now showing Milano Cortina 2026  2026-winter"
+        },
+        {
+          "label": "desktop-1440x900: Milano Cortina 2026 before gold readout = 2",
+          "ok": true,
+          "detail": "readout-before: \"NORMAL GAMES (AWAY) · 2022 2 GOLD 7 SILVER 8 BRONZE 17 TOTAL\""
+        },
+        {
+          "label": "desktop-1440x900: Milano Cortina 2026 home gold readout = 10",
+          "ok": true,
+          "detail": "readout-home: \"HOSTING AT HOME · 2026 10 GOLD 6 SILVER 14 BRONZE 30 TOTAL +400% GOLD · 5.0×\""
+        },
+        {
+          "label": "desktop-1440x900: select Montreal 1976 from medal wall",
+          "ok": true
+        },
+        {
+          "label": "desktop-1440x900: Montreal 1976 is the selected host",
+          "ok": true,
+          "detail": "selected text: Montreal 1976 ▾ All Countries. Now showing Montreal 1976  1976-summer"
+        },
+        {
+          "label": "desktop-1440x900: Montreal 1976 before gold readout = 0",
+          "ok": true,
+          "detail": "readout-before: \"NORMAL GAMES (AWAY) · 1972 0 GOLD 2 SILVER 3 BRONZE 5 TOTAL\""
+        },
+        {
+          "label": "desktop-1440x900: Montreal 1976 home gold readout = 0",
+          "ok": true,
+          "detail": "readout-home: \"HOSTING AT HOME · 1976 0 GOLD 5 SILVER 6 BRONZE 11 TOTAL SAME GOLD\""
+        },
+        {
+          "label": "desktop-1440x900: Montreal 1976 shows 0 golds",
+          "ok": true,
+          "detail": "stage readout: \"\""
+        },
+        {
+          "label": "desktop-1440x900: Silver headline shows \"38 of 53\"",
+          "ok": true,
+          "detail": "counts: 38 of 53, 38 of 53"
+        },
+        {
+          "label": "desktop-1440x900: Bronze headline shows \"33 of 53\"",
+          "ok": true,
+          "detail": "counts: 33 of 53, 33 of 53"
+        },
+        {
+          "label": "desktop-1440x900: Gold headline shows \"46 of 53\"",
+          "ok": true,
+          "detail": "counts: 46 of 53, 46 of 53"
+        }
+      ],
+      "failures": []
+    },
+    "ux:desktop-1440x900": {
+      "status": "PASS",
+      "checks": [
+        {
+          "label": "desktop-1440x900: GUEST ↔ HOST toggle found",
+          "ok": true
+        },
+        {
+          "label": "desktop-1440x900: flipping GUEST ↔ HOST changes state",
+          "ok": true,
+          "detail": "aria/state true → false, dom changed: true, canvas changed: false"
+        },
+        {
+          "label": "desktop-1440x900: GUEST ↔ HOST toggle state attribute flips",
+          "ok": true,
+          "detail": "true → false"
+        },
+        {
+          "label": "desktop-1440x900: flipping back restores GUEST ↔ HOST state",
+          "ok": true,
+          "detail": "false → true"
+        },
+        {
+          "label": "desktop-1440x900 after GUEST ↔ HOST: 0 horizontal overflow",
+          "ok": true
+        },
+        {
+          "label": "desktop-1440x900 after GUEST ↔ HOST: 0 clipped text",
+          "ok": true
+        },
+        {
+          "label": "desktop-1440x900 after GUEST ↔ HOST: 0 overlapping primary controls",
+          "ok": true
+        },
+        {
+          "label": "desktop-1440x900 after GUEST ↔ HOST: 0 primary controls off-screen horizontally",
+          "ok": true
+        },
+        {
+          "label": "desktop-1440x900: \"Shuffle Luck\" button found",
+          "ok": true
+        },
+        {
+          "label": "desktop-1440x900: \"Shuffle Luck\" updates DOM state",
+          "ok": true,
+          "detail": "dom changed: true"
+        },
+        {
+          "label": "desktop-1440x900 after Shuffle Luck: 0 horizontal overflow",
+          "ok": true
+        },
+        {
+          "label": "desktop-1440x900 after Shuffle Luck: 0 clipped text",
+          "ok": true
+        },
+        {
+          "label": "desktop-1440x900 after Shuffle Luck: 0 overlapping primary controls",
+          "ok": true
+        },
+        {
+          "label": "desktop-1440x900 after Shuffle Luck: 0 primary controls off-screen horizontally",
+          "ok": true
+        },
+        {
+          "label": "desktop-1440x900: Before · Home · After toggle found",
+          "ok": true
+        },
+        {
+          "label": "desktop-1440x900: Before · Home · After changes DOM or canvas",
+          "ok": true,
+          "detail": "dom changed: true, canvas changed: false"
+        },
+        {
+          "label": "desktop-1440x900: before/after plinth readouts present",
+          "ok": true
+        },
+        {
+          "label": "desktop-1440x900: readout-after rendered in Before · Home · After",
+          "ok": true,
+          "detail": "AFTER NO GAMES YET"
+        },
+        {
+          "label": "desktop-1440x900 after Before · Home · After: 0 horizontal overflow",
+          "ok": true
+        },
+        {
+          "label": "desktop-1440x900 after Before · Home · After: 0 clipped text",
+          "ok": true
+        },
+        {
+          "label": "desktop-1440x900 after Before · Home · After: 0 overlapping primary controls",
+          "ok": true
+        },
+        {
+          "label": "desktop-1440x900 after Before · Home · After: 0 primary controls off-screen horizontally",
+          "ok": true
+        },
+        {
+          "label": "desktop-1440x900: 55-Host Medal Wall opens",
+          "ok": true
+        },
+        {
+          "label": "desktop-1440x900: Medal Wall has 55 host items",
+          "ok": true,
+          "detail": "found 55"
+        },
+        {
+          "label": "desktop-1440x900 medal wall: 0 horizontal overflow",
+          "ok": true
+        },
+        {
+          "label": "desktop-1440x900 medal wall: 0 clipped text",
+          "ok": true
+        },
+        {
+          "label": "desktop-1440x900 medal wall: 0 overlapping primary controls",
+          "ok": true
+        },
+        {
+          "label": "desktop-1440x900 medal wall: 0 primary controls off-screen horizontally",
+          "ok": true
+        },
+        {
+          "label": "desktop-1440x900: Summer season filter found",
+          "ok": true
+        },
+        {
+          "label": "desktop-1440x900: Summer filter changes state",
+          "ok": true,
+          "detail": "state attr true"
+        },
+        {
+          "label": "desktop-1440x900 Summer filter: 0 horizontal overflow",
+          "ok": true
+        },
+        {
+          "label": "desktop-1440x900 Summer filter: 0 clipped text",
+          "ok": true
+        },
+        {
+          "label": "desktop-1440x900 Summer filter: 0 overlapping primary controls",
+          "ok": true
+        },
+        {
+          "label": "desktop-1440x900 Summer filter: 0 primary controls off-screen horizontally",
+          "ok": true
+        },
+        {
+          "label": "desktop-1440x900: Winter season filter found",
+          "ok": true
+        },
+        {
+          "label": "desktop-1440x900: Winter filter changes state",
+          "ok": true,
+          "detail": "state attr true"
+        },
+        {
+          "label": "desktop-1440x900 Winter filter: 0 horizontal overflow",
+          "ok": true
+        },
+        {
+          "label": "desktop-1440x900 Winter filter: 0 clipped text",
+          "ok": true
+        },
+        {
+          "label": "desktop-1440x900 Winter filter: 0 overlapping primary controls",
+          "ok": true
+        },
+        {
+          "label": "desktop-1440x900 Winter filter: 0 primary controls off-screen horizontally",
+          "ok": true
+        },
+        {
+          "label": "desktop-1440x900 after selecting Paris 2024: 0 horizontal overflow",
+          "ok": true
+        },
+        {
+          "label": "desktop-1440x900 after selecting Paris 2024: 0 clipped text",
+          "ok": true
+        },
+        {
+          "label": "desktop-1440x900 after selecting Paris 2024: 0 overlapping primary controls",
+          "ok": true
+        },
+        {
+          "label": "desktop-1440x900 after selecting Paris 2024: 0 primary controls off-screen horizontally",
+          "ok": true
+        },
+        {
+          "label": "desktop-1440x900 after selecting Montreal 1976: 0 horizontal overflow",
+          "ok": true
+        },
+        {
+          "label": "desktop-1440x900 after selecting Montreal 1976: 0 clipped text",
+          "ok": true
+        },
+        {
+          "label": "desktop-1440x900 after selecting Montreal 1976: 0 overlapping primary controls",
+          "ok": true
+        },
+        {
+          "label": "desktop-1440x900 after selecting Montreal 1976: 0 primary controls off-screen horizontally",
+          "ok": true
+        },
+        {
+          "label": "desktop-1440x900: Silver medal selector found",
+          "ok": true
+        },
+        {
+          "label": "desktop-1440x900: Silver selector changes DOM/canvas state",
+          "ok": true
+        },
+        {
+          "label": "desktop-1440x900 Silver: 0 horizontal overflow",
+          "ok": true
+        },
+        {
+          "label": "desktop-1440x900 Silver: 0 clipped text",
+          "ok": true
+        },
+        {
+          "label": "desktop-1440x900 Silver: 0 overlapping primary controls",
+          "ok": true
+        },
+        {
+          "label": "desktop-1440x900 Silver: 0 primary controls off-screen horizontally",
+          "ok": true
+        },
+        {
+          "label": "desktop-1440x900: Bronze medal selector found",
+          "ok": true
+        },
+        {
+          "label": "desktop-1440x900: Bronze selector changes DOM/canvas state",
+          "ok": true
+        },
+        {
+          "label": "desktop-1440x900 Bronze: 0 horizontal overflow",
+          "ok": true
+        },
+        {
+          "label": "desktop-1440x900 Bronze: 0 clipped text",
+          "ok": true
+        },
+        {
+          "label": "desktop-1440x900 Bronze: 0 overlapping primary controls",
+          "ok": true
+        },
+        {
+          "label": "desktop-1440x900 Bronze: 0 primary controls off-screen horizontally",
+          "ok": true
+        },
+        {
+          "label": "desktop-1440x900: Gold medal selector found",
+          "ok": true
+        },
+        {
+          "label": "desktop-1440x900: Gold selector changes DOM/canvas state",
+          "ok": true
+        },
+        {
+          "label": "desktop-1440x900 Gold: 0 horizontal overflow",
+          "ok": true
+        },
+        {
+          "label": "desktop-1440x900 Gold: 0 clipped text",
+          "ok": true
+        },
+        {
+          "label": "desktop-1440x900 Gold: 0 overlapping primary controls",
+          "ok": true
+        },
+        {
+          "label": "desktop-1440x900 Gold: 0 primary controls off-screen horizontally",
+          "ok": true
+        },
+        {
+          "label": "desktop-1440x900: Judge vs. Stopwatch opens",
+          "ok": true
+        },
+        {
+          "label": "desktop-1440x900: Judge vs. Stopwatch panel shows Judge and Stopwatch",
+          "ok": true,
+          "detail": "JUDGED 0.0% → 0.0% 0 OF 100 MEDALS 0.0 POINTS TIMED 1.3% → 3.2% 10 OF 309 MEDALS +1.9 POINTS 1972 1976 1972 1976 GUEST HOST 1 DISC = 1% Judge vs. Stopwatch: sha"
+        },
+        {
+          "label": "desktop-1440x900: Judge vs. Stopwatch has no NaN/undefined",
+          "ok": true,
+          "detail": "JUDGED 0.0% → 0.0% 0 OF 100 MEDALS 0.0 POINTS TIMED 1.3% → 3.2% 10 OF 309 MEDALS +1.9 POINTS 1972 1976 1972 1976 GUEST HOST 1 DISC = 1% Judge vs. Stopwatch: sha"
+        },
+        {
+          "label": "desktop-1440x900 Judge vs. Stopwatch: 0 horizontal overflow",
+          "ok": true
+        },
+        {
+          "label": "desktop-1440x900 Judge vs. Stopwatch: 0 clipped text",
+          "ok": true
+        },
+        {
+          "label": "desktop-1440x900 Judge vs. Stopwatch: 0 overlapping primary controls",
+          "ok": true
+        },
+        {
+          "label": "desktop-1440x900 Judge vs. Stopwatch: 0 primary controls off-screen horizontally",
+          "ok": true
+        }
+      ],
+      "failures": []
+    },
+    "health:laptop-1280x800": {
+      "status": "PASS",
+      "checks": [
+        {
+          "label": "laptop-1280x800: / returns HTTP 200",
+          "ok": true,
+          "detail": "status 200"
+        },
+        {
+          "label": "laptop-1280x800 load: <canvas> renders with non-zero bounding box",
+          "ok": true
+        },
+        {
+          "label": "laptop-1280x800 load: canvas has a live WebGL context (or declared fallback)",
+          "ok": true,
+          "detail": "[{\"w\":1280,\"h\":800,\"bw\":1280,\"bh\":800,\"gl\":true,\"hidden\":false}]"
+        },
+        {
+          "label": "laptop-1280x800 load: 0 horizontal overflow",
+          "ok": true
+        },
+        {
+          "label": "laptop-1280x800 load: 0 clipped text",
+          "ok": true
+        },
+        {
+          "label": "laptop-1280x800 load: 0 overlapping primary controls",
+          "ok": true
+        },
+        {
+          "label": "laptop-1280x800 load: 0 primary controls off-screen horizontally",
+          "ok": true
+        },
+        {
+          "label": "laptop-1280x800 end: <canvas> renders with non-zero bounding box",
+          "ok": true
+        },
+        {
+          "label": "laptop-1280x800 end: canvas has a live WebGL context (or declared fallback)",
+          "ok": true,
+          "detail": "[{\"w\":1280,\"h\":800,\"bw\":1280,\"bh\":800,\"gl\":true,\"hidden\":false}]"
+        },
+        {
+          "label": "laptop-1280x800 end: 0 horizontal overflow",
+          "ok": true
+        },
+        {
+          "label": "laptop-1280x800 end: 0 clipped text",
+          "ok": true
+        },
+        {
+          "label": "laptop-1280x800 end: 0 overlapping primary controls",
+          "ok": true
+        },
+        {
+          "label": "laptop-1280x800 end: 0 primary controls off-screen horizontally",
+          "ok": true
+        },
+        {
+          "label": "laptop-1280x800: 0 console.error",
+          "ok": true
+        },
+        {
+          "label": "laptop-1280x800: 0 uncaught page errors",
+          "ok": true
+        },
+        {
+          "label": "laptop-1280x800: 0 failed network requests",
+          "ok": true
+        },
+        {
+          "label": "laptop-1280x800: 0 WebGL fatal errors",
+          "ok": true
+        }
+      ],
+      "failures": []
+    },
+    "ui-data:laptop-1280x800": {
+      "status": "PASS",
+      "checks": [
+        {
+          "label": "laptop-1280x800: headline shows \"46 of 53\"",
+          "ok": true,
+          "detail": "headline text: \"Yes. 46 of 53 hosts won more gold at home. Yes. 46 of 53 hosts won more gold at home.\""
+        },
+        {
+          "label": "laptop-1280x800: no headline drift vs \"of 53\"",
+          "ok": true
+        },
+        {
+          "label": "laptop-1280x800: stat-since-1992 shows \"19 of 19\"",
+          "ok": true,
+          "detail": "text: \"YES·19 OF 19 SINCE 1992\""
+        },
+        {
+          "label": "laptop-1280x800: Summer headline consistent with 26 of 29",
+          "ok": true,
+          "detail": "counts on page: 9 of 9, 26 of 29"
+        },
+        {
+          "label": "laptop-1280x800: Winter headline consistent with 20 of 24",
+          "ok": true,
+          "detail": "counts on page: 10 of 10, 20 of 24"
+        },
+        {
+          "label": "laptop-1280x800: select Paris 2024 from medal wall",
+          "ok": true
+        },
+        {
+          "label": "laptop-1280x800: Paris 2024 is the selected host",
+          "ok": true,
+          "detail": "selected text: All Countries ▾ All Countries. Now showing Paris 2024  2024-summer"
+        },
+        {
+          "label": "laptop-1280x800: Paris 2024 before gold readout = 10",
+          "ok": true,
+          "detail": "readout-before: \"NORMAL GAMES (AWAY) · 2020 10 GOLD 12 SILVER 11 BRONZE 33 TOTAL\""
+        },
+        {
+          "label": "laptop-1280x800: Paris 2024 home gold readout = 16",
+          "ok": true,
+          "detail": "readout-home: \"HOSTING AT HOME · 2024 16 GOLD 26 SILVER 22 BRONZE 64 TOTAL +60% GOLD · 1.6×\""
+        },
+        {
+          "label": "laptop-1280x800: select Milano Cortina 2026 from medal wall",
+          "ok": true
+        },
+        {
+          "label": "laptop-1280x800: Milano Cortina 2026 is the selected host",
+          "ok": true,
+          "detail": "selected text: Milano 2026 ▾ All Countries. Now showing Milano Cortina 2026  2026-winter"
+        },
+        {
+          "label": "laptop-1280x800: Milano Cortina 2026 before gold readout = 2",
+          "ok": true,
+          "detail": "readout-before: \"NORMAL GAMES (AWAY) · 2022 2 GOLD 7 SILVER 8 BRONZE 17 TOTAL\""
+        },
+        {
+          "label": "laptop-1280x800: Milano Cortina 2026 home gold readout = 10",
+          "ok": true,
+          "detail": "readout-home: \"HOSTING AT HOME · 2026 10 GOLD 6 SILVER 14 BRONZE 30 TOTAL +400% GOLD · 5.0×\""
+        },
+        {
+          "label": "laptop-1280x800: select Montreal 1976 from medal wall",
+          "ok": true
+        },
+        {
+          "label": "laptop-1280x800: Montreal 1976 is the selected host",
+          "ok": true,
+          "detail": "selected text: Montreal 1976 ▾ All Countries. Now showing Montreal 1976  1976-summer"
+        },
+        {
+          "label": "laptop-1280x800: Montreal 1976 before gold readout = 0",
+          "ok": true,
+          "detail": "readout-before: \"NORMAL GAMES (AWAY) · 1972 0 GOLD 2 SILVER 3 BRONZE 5 TOTAL\""
+        },
+        {
+          "label": "laptop-1280x800: Montreal 1976 home gold readout = 0",
+          "ok": true,
+          "detail": "readout-home: \"HOSTING AT HOME · 1976 0 GOLD 5 SILVER 6 BRONZE 11 TOTAL SAME GOLD\""
+        },
+        {
+          "label": "laptop-1280x800: Montreal 1976 shows 0 golds",
+          "ok": true,
+          "detail": "stage readout: \"\""
+        },
+        {
+          "label": "laptop-1280x800: Silver headline shows \"38 of 53\"",
+          "ok": true,
+          "detail": "counts: 38 of 53, 38 of 53"
+        },
+        {
+          "label": "laptop-1280x800: Bronze headline shows \"33 of 53\"",
+          "ok": true,
+          "detail": "counts: 33 of 53, 33 of 53"
+        },
+        {
+          "label": "laptop-1280x800: Gold headline shows \"46 of 53\"",
+          "ok": true,
+          "detail": "counts: 46 of 53, 46 of 53"
+        }
+      ],
+      "failures": []
+    },
+    "ux:laptop-1280x800": {
+      "status": "PASS",
+      "checks": [
+        {
+          "label": "laptop-1280x800: GUEST ↔ HOST toggle found",
+          "ok": true
+        },
+        {
+          "label": "laptop-1280x800: flipping GUEST ↔ HOST changes state",
+          "ok": true,
+          "detail": "aria/state true → false, dom changed: true, canvas changed: false"
+        },
+        {
+          "label": "laptop-1280x800: GUEST ↔ HOST toggle state attribute flips",
+          "ok": true,
+          "detail": "true → false"
+        },
+        {
+          "label": "laptop-1280x800: flipping back restores GUEST ↔ HOST state",
+          "ok": true,
+          "detail": "false → true"
+        },
+        {
+          "label": "laptop-1280x800 after GUEST ↔ HOST: 0 horizontal overflow",
+          "ok": true
+        },
+        {
+          "label": "laptop-1280x800 after GUEST ↔ HOST: 0 clipped text",
+          "ok": true
+        },
+        {
+          "label": "laptop-1280x800 after GUEST ↔ HOST: 0 overlapping primary controls",
+          "ok": true
+        },
+        {
+          "label": "laptop-1280x800 after GUEST ↔ HOST: 0 primary controls off-screen horizontally",
+          "ok": true
+        },
+        {
+          "label": "laptop-1280x800: \"Shuffle Luck\" button found",
+          "ok": true
+        },
+        {
+          "label": "laptop-1280x800: \"Shuffle Luck\" updates DOM state",
+          "ok": true,
+          "detail": "dom changed: true"
+        },
+        {
+          "label": "laptop-1280x800 after Shuffle Luck: 0 horizontal overflow",
+          "ok": true
+        },
+        {
+          "label": "laptop-1280x800 after Shuffle Luck: 0 clipped text",
+          "ok": true
+        },
+        {
+          "label": "laptop-1280x800 after Shuffle Luck: 0 overlapping primary controls",
+          "ok": true
+        },
+        {
+          "label": "laptop-1280x800 after Shuffle Luck: 0 primary controls off-screen horizontally",
+          "ok": true
+        },
+        {
+          "label": "laptop-1280x800: Before · Home · After toggle found",
+          "ok": true
+        },
+        {
+          "label": "laptop-1280x800: Before · Home · After changes DOM or canvas",
+          "ok": true,
+          "detail": "dom changed: true, canvas changed: false"
+        },
+        {
+          "label": "laptop-1280x800: before/after plinth readouts present",
+          "ok": true
+        },
+        {
+          "label": "laptop-1280x800: readout-after rendered in Before · Home · After",
+          "ok": true,
+          "detail": "AFTER NO GAMES YET"
+        },
+        {
+          "label": "laptop-1280x800 after Before · Home · After: 0 horizontal overflow",
+          "ok": true
+        },
+        {
+          "label": "laptop-1280x800 after Before · Home · After: 0 clipped text",
+          "ok": true
+        },
+        {
+          "label": "laptop-1280x800 after Before · Home · After: 0 overlapping primary controls",
+          "ok": true
+        },
+        {
+          "label": "laptop-1280x800 after Before · Home · After: 0 primary controls off-screen horizontally",
+          "ok": true
+        },
+        {
+          "label": "laptop-1280x800: 55-Host Medal Wall opens",
+          "ok": true
+        },
+        {
+          "label": "laptop-1280x800: Medal Wall has 55 host items",
+          "ok": true,
+          "detail": "found 55"
+        },
+        {
+          "label": "laptop-1280x800 medal wall: 0 horizontal overflow",
+          "ok": true
+        },
+        {
+          "label": "laptop-1280x800 medal wall: 0 clipped text",
+          "ok": true
+        },
+        {
+          "label": "laptop-1280x800 medal wall: 0 overlapping primary controls",
+          "ok": true
+        },
+        {
+          "label": "laptop-1280x800 medal wall: 0 primary controls off-screen horizontally",
+          "ok": true
+        },
+        {
+          "label": "laptop-1280x800: Summer season filter found",
+          "ok": true
+        },
+        {
+          "label": "laptop-1280x800: Summer filter changes state",
+          "ok": true,
+          "detail": "state attr true"
+        },
+        {
+          "label": "laptop-1280x800 Summer filter: 0 horizontal overflow",
+          "ok": true
+        },
+        {
+          "label": "laptop-1280x800 Summer filter: 0 clipped text",
+          "ok": true
+        },
+        {
+          "label": "laptop-1280x800 Summer filter: 0 overlapping primary controls",
+          "ok": true
+        },
+        {
+          "label": "laptop-1280x800 Summer filter: 0 primary controls off-screen horizontally",
+          "ok": true
+        },
+        {
+          "label": "laptop-1280x800: Winter season filter found",
+          "ok": true
+        },
+        {
+          "label": "laptop-1280x800: Winter filter changes state",
+          "ok": true,
+          "detail": "state attr true"
+        },
+        {
+          "label": "laptop-1280x800 Winter filter: 0 horizontal overflow",
+          "ok": true
+        },
+        {
+          "label": "laptop-1280x800 Winter filter: 0 clipped text",
+          "ok": true
+        },
+        {
+          "label": "laptop-1280x800 Winter filter: 0 overlapping primary controls",
+          "ok": true
+        },
+        {
+          "label": "laptop-1280x800 Winter filter: 0 primary controls off-screen horizontally",
+          "ok": true
+        },
+        {
+          "label": "laptop-1280x800 after selecting Paris 2024: 0 horizontal overflow",
+          "ok": true
+        },
+        {
+          "label": "laptop-1280x800 after selecting Paris 2024: 0 clipped text",
+          "ok": true
+        },
+        {
+          "label": "laptop-1280x800 after selecting Paris 2024: 0 overlapping primary controls",
+          "ok": true
+        },
+        {
+          "label": "laptop-1280x800 after selecting Paris 2024: 0 primary controls off-screen horizontally",
+          "ok": true
+        },
+        {
+          "label": "laptop-1280x800 after selecting Montreal 1976: 0 horizontal overflow",
+          "ok": true
+        },
+        {
+          "label": "laptop-1280x800 after selecting Montreal 1976: 0 clipped text",
+          "ok": true
+        },
+        {
+          "label": "laptop-1280x800 after selecting Montreal 1976: 0 overlapping primary controls",
+          "ok": true
+        },
+        {
+          "label": "laptop-1280x800 after selecting Montreal 1976: 0 primary controls off-screen horizontally",
+          "ok": true
+        },
+        {
+          "label": "laptop-1280x800: Silver medal selector found",
+          "ok": true
+        },
+        {
+          "label": "laptop-1280x800: Silver selector changes DOM/canvas state",
+          "ok": true
+        },
+        {
+          "label": "laptop-1280x800 Silver: 0 horizontal overflow",
+          "ok": true
+        },
+        {
+          "label": "laptop-1280x800 Silver: 0 clipped text",
+          "ok": true
+        },
+        {
+          "label": "laptop-1280x800 Silver: 0 overlapping primary controls",
+          "ok": true
+        },
+        {
+          "label": "laptop-1280x800 Silver: 0 primary controls off-screen horizontally",
+          "ok": true
+        },
+        {
+          "label": "laptop-1280x800: Bronze medal selector found",
+          "ok": true
+        },
+        {
+          "label": "laptop-1280x800: Bronze selector changes DOM/canvas state",
+          "ok": true
+        },
+        {
+          "label": "laptop-1280x800 Bronze: 0 horizontal overflow",
+          "ok": true
+        },
+        {
+          "label": "laptop-1280x800 Bronze: 0 clipped text",
+          "ok": true
+        },
+        {
+          "label": "laptop-1280x800 Bronze: 0 overlapping primary controls",
+          "ok": true
+        },
+        {
+          "label": "laptop-1280x800 Bronze: 0 primary controls off-screen horizontally",
+          "ok": true
+        },
+        {
+          "label": "laptop-1280x800: Gold medal selector found",
+          "ok": true
+        },
+        {
+          "label": "laptop-1280x800: Gold selector changes DOM/canvas state",
+          "ok": true
+        },
+        {
+          "label": "laptop-1280x800 Gold: 0 horizontal overflow",
+          "ok": true
+        },
+        {
+          "label": "laptop-1280x800 Gold: 0 clipped text",
+          "ok": true
+        },
+        {
+          "label": "laptop-1280x800 Gold: 0 overlapping primary controls",
+          "ok": true
+        },
+        {
+          "label": "laptop-1280x800 Gold: 0 primary controls off-screen horizontally",
+          "ok": true
+        },
+        {
+          "label": "laptop-1280x800: Judge vs. Stopwatch opens",
+          "ok": true
+        },
+        {
+          "label": "laptop-1280x800: Judge vs. Stopwatch panel shows Judge and Stopwatch",
+          "ok": true,
+          "detail": "JUDGED 0.0% → 0.0% 0 OF 100 MEDALS 0.0 POINTS TIMED 1.3% → 3.2% 10 OF 309 MEDALS +1.9 POINTS 1972 1976 1972 1976 GUEST HOST 1 DISC = 1% Judge vs. Stopwatch: sha"
+        },
+        {
+          "label": "laptop-1280x800: Judge vs. Stopwatch has no NaN/undefined",
+          "ok": true,
+          "detail": "JUDGED 0.0% → 0.0% 0 OF 100 MEDALS 0.0 POINTS TIMED 1.3% → 3.2% 10 OF 309 MEDALS +1.9 POINTS 1972 1976 1972 1976 GUEST HOST 1 DISC = 1% Judge vs. Stopwatch: sha"
+        },
+        {
+          "label": "laptop-1280x800 Judge vs. Stopwatch: 0 horizontal overflow",
+          "ok": true
+        },
+        {
+          "label": "laptop-1280x800 Judge vs. Stopwatch: 0 clipped text",
+          "ok": true
+        },
+        {
+          "label": "laptop-1280x800 Judge vs. Stopwatch: 0 overlapping primary controls",
+          "ok": true
+        },
+        {
+          "label": "laptop-1280x800 Judge vs. Stopwatch: 0 primary controls off-screen horizontally",
+          "ok": true
+        }
+      ],
+      "failures": []
+    },
+    "health:mobile-390x844": {
+      "status": "PASS",
+      "checks": [
+        {
+          "label": "mobile-390x844: / returns HTTP 200",
+          "ok": true,
+          "detail": "status 200"
+        },
+        {
+          "label": "mobile-390x844 load: <canvas> renders with non-zero bounding box",
+          "ok": true
+        },
+        {
+          "label": "mobile-390x844 load: canvas has a live WebGL context (or declared fallback)",
+          "ok": true,
+          "detail": "[{\"w\":390,\"h\":844,\"bw\":390,\"bh\":844,\"gl\":true,\"hidden\":false}]"
+        },
+        {
+          "label": "mobile-390x844 load: 0 horizontal overflow",
+          "ok": true
+        },
+        {
+          "label": "mobile-390x844 load: 0 clipped text",
+          "ok": true
+        },
+        {
+          "label": "mobile-390x844 load: 0 overlapping primary controls",
+          "ok": true
+        },
+        {
+          "label": "mobile-390x844 load: 0 primary controls off-screen horizontally",
+          "ok": true
+        },
+        {
+          "label": "mobile-390x844 end: <canvas> renders with non-zero bounding box",
+          "ok": true
+        },
+        {
+          "label": "mobile-390x844 end: canvas has a live WebGL context (or declared fallback)",
+          "ok": true,
+          "detail": "[{\"w\":390,\"h\":844,\"bw\":390,\"bh\":844,\"gl\":true,\"hidden\":false}]"
+        },
+        {
+          "label": "mobile-390x844 end: 0 horizontal overflow",
+          "ok": true
+        },
+        {
+          "label": "mobile-390x844 end: 0 clipped text",
+          "ok": true
+        },
+        {
+          "label": "mobile-390x844 end: 0 overlapping primary controls",
+          "ok": true
+        },
+        {
+          "label": "mobile-390x844 end: 0 primary controls off-screen horizontally",
+          "ok": true
+        },
+        {
+          "label": "mobile-390x844: 0 console.error",
+          "ok": true
+        },
+        {
+          "label": "mobile-390x844: 0 uncaught page errors",
+          "ok": true
+        },
+        {
+          "label": "mobile-390x844: 0 failed network requests",
+          "ok": true
+        },
+        {
+          "label": "mobile-390x844: 0 WebGL fatal errors",
+          "ok": true
+        }
+      ],
+      "failures": []
+    },
+    "ui-data:mobile-390x844": {
+      "status": "PASS",
+      "checks": [
+        {
+          "label": "mobile-390x844: headline shows \"46 of 53\"",
+          "ok": true,
+          "detail": "headline text: \"Yes. 46 of 53 hosts won more gold at home. Yes. 46 of 53 hosts won more gold at home.\""
+        },
+        {
+          "label": "mobile-390x844: no headline drift vs \"of 53\"",
+          "ok": true
+        },
+        {
+          "label": "mobile-390x844: stat-since-1992 shows \"19 of 19\"",
+          "ok": true,
+          "detail": "text: \"YES·19/19\""
+        },
+        {
+          "label": "mobile-390x844: Summer headline consistent with 26 of 29",
+          "ok": true,
+          "detail": "counts on page: 9 of 9, 26 of 29"
+        },
+        {
+          "label": "mobile-390x844: Winter headline consistent with 20 of 24",
+          "ok": true,
+          "detail": "counts on page: 10 of 10, 20 of 24"
+        },
+        {
+          "label": "mobile-390x844: select Paris 2024 from medal wall",
+          "ok": true
+        },
+        {
+          "label": "mobile-390x844: Paris 2024 is the selected host",
+          "ok": true,
+          "detail": "selected text: Paris 2024 ▾ All Countries. Now showing Paris 2024  2024-summer"
+        },
+        {
+          "label": "mobile-390x844: Paris 2024 before gold readout = 10",
+          "ok": true,
+          "detail": "readout-before: \"AWAY · 2020 10 gold S 12 B 11 ALL 33\""
+        },
+        {
+          "label": "mobile-390x844: Paris 2024 home gold readout = 16",
+          "ok": true,
+          "detail": "readout-home: \"AT HOME · 2024 16 gold S 26 B 22 ALL 64 +60% GOLD · 1.6×\""
+        },
+        {
+          "label": "mobile-390x844: select Milano Cortina 2026 from medal wall",
+          "ok": true
+        },
+        {
+          "label": "mobile-390x844: Milano Cortina 2026 is the selected host",
+          "ok": true,
+          "detail": "selected text: Milano 2026 ▾ All Countries. Now showing Milano Cortina 2026  2026-winter"
+        },
+        {
+          "label": "mobile-390x844: Milano Cortina 2026 before gold readout = 2",
+          "ok": true,
+          "detail": "readout-before: \"AWAY · 2022 2 gold S 7 B 8 ALL 17\""
+        },
+        {
+          "label": "mobile-390x844: Milano Cortina 2026 home gold readout = 10",
+          "ok": true,
+          "detail": "readout-home: \"AT HOME · 2026 10 gold S 6 B 14 ALL 30 +400% GOLD · 5.0×\""
+        },
+        {
+          "label": "mobile-390x844: select Montreal 1976 from medal wall",
+          "ok": true
+        },
+        {
+          "label": "mobile-390x844: Montreal 1976 is the selected host",
+          "ok": true,
+          "detail": "selected text: Montreal 1976 ▾ All Countries. Now showing Montreal 1976  1976-summer"
+        },
+        {
+          "label": "mobile-390x844: Montreal 1976 before gold readout = 0",
+          "ok": true,
+          "detail": "readout-before: \"AWAY · 1972 0 gold S 2 B 3 ALL 5\""
+        },
+        {
+          "label": "mobile-390x844: Montreal 1976 home gold readout = 0",
+          "ok": true,
+          "detail": "readout-home: \"AT HOME · 1976 0 gold S 5 B 6 ALL 11 SAME GOLD\""
+        },
+        {
+          "label": "mobile-390x844: Montreal 1976 shows 0 golds",
+          "ok": true,
+          "detail": "stage readout: \"\""
+        },
+        {
+          "label": "mobile-390x844: Silver headline shows \"38 of 53\"",
+          "ok": true,
+          "detail": "counts: 38 of 53, 38 of 53"
+        },
+        {
+          "label": "mobile-390x844: Bronze headline shows \"33 of 53\"",
+          "ok": true,
+          "detail": "counts: 33 of 53, 33 of 53"
+        },
+        {
+          "label": "mobile-390x844: Gold headline shows \"46 of 53\"",
+          "ok": true,
+          "detail": "counts: 46 of 53, 46 of 53"
+        }
+      ],
+      "failures": []
+    },
+    "ux:mobile-390x844": {
+      "status": "PASS",
+      "checks": [
+        {
+          "label": "mobile-390x844: GUEST ↔ HOST toggle found",
+          "ok": true
+        },
+        {
+          "label": "mobile-390x844: flipping GUEST ↔ HOST changes state",
+          "ok": true,
+          "detail": "aria/state true → false, dom changed: true, canvas changed: false"
+        },
+        {
+          "label": "mobile-390x844: GUEST ↔ HOST toggle state attribute flips",
+          "ok": true,
+          "detail": "true → false"
+        },
+        {
+          "label": "mobile-390x844: flipping back restores GUEST ↔ HOST state",
+          "ok": true,
+          "detail": "false → true"
+        },
+        {
+          "label": "mobile-390x844 after GUEST ↔ HOST: 0 horizontal overflow",
+          "ok": true
+        },
+        {
+          "label": "mobile-390x844 after GUEST ↔ HOST: 0 clipped text",
+          "ok": true
+        },
+        {
+          "label": "mobile-390x844 after GUEST ↔ HOST: 0 overlapping primary controls",
+          "ok": true
+        },
+        {
+          "label": "mobile-390x844 after GUEST ↔ HOST: 0 primary controls off-screen horizontally",
+          "ok": true
+        },
+        {
+          "label": "mobile-390x844: \"Shuffle Luck\" button found",
+          "ok": true
+        },
+        {
+          "label": "mobile-390x844: \"Shuffle Luck\" updates DOM state",
+          "ok": true,
+          "detail": "dom changed: true"
+        },
+        {
+          "label": "mobile-390x844 after Shuffle Luck: 0 horizontal overflow",
+          "ok": true
+        },
+        {
+          "label": "mobile-390x844 after Shuffle Luck: 0 clipped text",
+          "ok": true
+        },
+        {
+          "label": "mobile-390x844 after Shuffle Luck: 0 overlapping primary controls",
+          "ok": true
+        },
+        {
+          "label": "mobile-390x844 after Shuffle Luck: 0 primary controls off-screen horizontally",
+          "ok": true
+        },
+        {
+          "label": "mobile-390x844: Before · Home · After toggle found",
+          "ok": true
+        },
+        {
+          "label": "mobile-390x844: Before · Home · After changes DOM or canvas",
+          "ok": true,
+          "detail": "dom changed: true, canvas changed: false"
+        },
+        {
+          "label": "mobile-390x844: before/after plinth readouts present",
+          "ok": true
+        },
+        {
+          "label": "mobile-390x844: readout-after rendered in Before · Home · After",
+          "ok": true,
+          "detail": "AFTER NO GAMES YET"
+        },
+        {
+          "label": "mobile-390x844 after Before · Home · After: 0 horizontal overflow",
+          "ok": true
+        },
+        {
+          "label": "mobile-390x844 after Before · Home · After: 0 clipped text",
+          "ok": true
+        },
+        {
+          "label": "mobile-390x844 after Before · Home · After: 0 overlapping primary controls",
+          "ok": true
+        },
+        {
+          "label": "mobile-390x844 after Before · Home · After: 0 primary controls off-screen horizontally",
+          "ok": true
+        },
+        {
+          "label": "mobile-390x844: 55-Host Medal Wall opens",
+          "ok": true
+        },
+        {
+          "label": "mobile-390x844: Medal Wall has 55 host items",
+          "ok": true,
+          "detail": "found 55"
+        },
+        {
+          "label": "mobile-390x844 medal wall: 0 horizontal overflow",
+          "ok": true
+        },
+        {
+          "label": "mobile-390x844 medal wall: 0 clipped text",
+          "ok": true
+        },
+        {
+          "label": "mobile-390x844 medal wall: 0 overlapping primary controls",
+          "ok": true
+        },
+        {
+          "label": "mobile-390x844 medal wall: 0 primary controls off-screen horizontally",
+          "ok": true
+        },
+        {
+          "label": "mobile-390x844: Summer season filter found",
+          "ok": true
+        },
+        {
+          "label": "mobile-390x844: Summer filter changes state",
+          "ok": true,
+          "detail": "state attr true"
+        },
+        {
+          "label": "mobile-390x844 Summer filter: 0 horizontal overflow",
+          "ok": true
+        },
+        {
+          "label": "mobile-390x844 Summer filter: 0 clipped text",
+          "ok": true
+        },
+        {
+          "label": "mobile-390x844 Summer filter: 0 overlapping primary controls",
+          "ok": true
+        },
+        {
+          "label": "mobile-390x844 Summer filter: 0 primary controls off-screen horizontally",
+          "ok": true
+        },
+        {
+          "label": "mobile-390x844: Winter season filter found",
+          "ok": true
+        },
+        {
+          "label": "mobile-390x844: Winter filter changes state",
+          "ok": true,
+          "detail": "state attr true"
+        },
+        {
+          "label": "mobile-390x844 Winter filter: 0 horizontal overflow",
+          "ok": true
+        },
+        {
+          "label": "mobile-390x844 Winter filter: 0 clipped text",
+          "ok": true
+        },
+        {
+          "label": "mobile-390x844 Winter filter: 0 overlapping primary controls",
+          "ok": true
+        },
+        {
+          "label": "mobile-390x844 Winter filter: 0 primary controls off-screen horizontally",
+          "ok": true
+        },
+        {
+          "label": "mobile-390x844 after selecting Paris 2024: 0 horizontal overflow",
+          "ok": true
+        },
+        {
+          "label": "mobile-390x844 after selecting Paris 2024: 0 clipped text",
+          "ok": true
+        },
+        {
+          "label": "mobile-390x844 after selecting Paris 2024: 0 overlapping primary controls",
+          "ok": true
+        },
+        {
+          "label": "mobile-390x844 after selecting Paris 2024: 0 primary controls off-screen horizontally",
+          "ok": true
+        },
+        {
+          "label": "mobile-390x844 after selecting Montreal 1976: 0 horizontal overflow",
+          "ok": true
+        },
+        {
+          "label": "mobile-390x844 after selecting Montreal 1976: 0 clipped text",
+          "ok": true
+        },
+        {
+          "label": "mobile-390x844 after selecting Montreal 1976: 0 overlapping primary controls",
+          "ok": true
+        },
+        {
+          "label": "mobile-390x844 after selecting Montreal 1976: 0 primary controls off-screen horizontally",
+          "ok": true
+        },
+        {
+          "label": "mobile-390x844: Silver medal selector found",
+          "ok": true
+        },
+        {
+          "label": "mobile-390x844: Silver selector changes DOM/canvas state",
+          "ok": true
+        },
+        {
+          "label": "mobile-390x844 Silver: 0 horizontal overflow",
+          "ok": true
+        },
+        {
+          "label": "mobile-390x844 Silver: 0 clipped text",
+          "ok": true
+        },
+        {
+          "label": "mobile-390x844 Silver: 0 overlapping primary controls",
+          "ok": true
+        },
+        {
+          "label": "mobile-390x844 Silver: 0 primary controls off-screen horizontally",
+          "ok": true
+        },
+        {
+          "label": "mobile-390x844: Bronze medal selector found",
+          "ok": true
+        },
+        {
+          "label": "mobile-390x844: Bronze selector changes DOM/canvas state",
+          "ok": true
+        },
+        {
+          "label": "mobile-390x844 Bronze: 0 horizontal overflow",
+          "ok": true
+        },
+        {
+          "label": "mobile-390x844 Bronze: 0 clipped text",
+          "ok": true
+        },
+        {
+          "label": "mobile-390x844 Bronze: 0 overlapping primary controls",
+          "ok": true
+        },
+        {
+          "label": "mobile-390x844 Bronze: 0 primary controls off-screen horizontally",
+          "ok": true
+        },
+        {
+          "label": "mobile-390x844: Gold medal selector found",
+          "ok": true
+        },
+        {
+          "label": "mobile-390x844: Gold selector changes DOM/canvas state",
+          "ok": true
+        },
+        {
+          "label": "mobile-390x844 Gold: 0 horizontal overflow",
+          "ok": true
+        },
+        {
+          "label": "mobile-390x844 Gold: 0 clipped text",
+          "ok": true
+        },
+        {
+          "label": "mobile-390x844 Gold: 0 overlapping primary controls",
+          "ok": true
+        },
+        {
+          "label": "mobile-390x844 Gold: 0 primary controls off-screen horizontally",
+          "ok": true
+        },
+        {
+          "label": "mobile-390x844: Judge vs. Stopwatch opens",
+          "ok": true
+        },
+        {
+          "label": "mobile-390x844: Judge vs. Stopwatch panel shows Judge and Stopwatch",
+          "ok": true,
+          "detail": "JUDGED 0.0% → 0.0% 0 OF 100 MEDALS 0.0 POINTS TIMED 1.3% → 3.2% 10 OF 309 MEDALS +1.9 POINTS 1972 1976 1972 1976 GUEST HOST Judge vs. Stopwatch: share of medals"
+        },
+        {
+          "label": "mobile-390x844: Judge vs. Stopwatch has no NaN/undefined",
+          "ok": true,
+          "detail": "JUDGED 0.0% → 0.0% 0 OF 100 MEDALS 0.0 POINTS TIMED 1.3% → 3.2% 10 OF 309 MEDALS +1.9 POINTS 1972 1976 1972 1976 GUEST HOST Judge vs. Stopwatch: share of medals"
+        },
+        {
+          "label": "mobile-390x844 Judge vs. Stopwatch: 0 horizontal overflow",
+          "ok": true
+        },
+        {
+          "label": "mobile-390x844 Judge vs. Stopwatch: 0 clipped text",
+          "ok": true
+        },
+        {
+          "label": "mobile-390x844 Judge vs. Stopwatch: 0 overlapping primary controls",
+          "ok": true
+        },
+        {
+          "label": "mobile-390x844 Judge vs. Stopwatch: 0 primary controls off-screen horizontally",
+          "ok": true
+        }
+      ],
+      "failures": []
+    },
+    "health:reduced-motion-1440x900": {
+      "status": "PASS",
+      "checks": [
+        {
+          "label": "reduced-motion-1440x900: / returns HTTP 200",
+          "ok": true,
+          "detail": "status 200"
+        },
+        {
+          "label": "reduced-motion-1440x900 load: <canvas> renders with non-zero bounding box",
+          "ok": true
+        },
+        {
+          "label": "reduced-motion-1440x900 load: canvas has a live WebGL context (or declared fallback)",
+          "ok": true,
+          "detail": "[{\"w\":1440,\"h\":900,\"bw\":1440,\"bh\":900,\"gl\":true,\"hidden\":false}]"
+        },
+        {
+          "label": "reduced-motion-1440x900 load: 0 horizontal overflow",
+          "ok": true
+        },
+        {
+          "label": "reduced-motion-1440x900 load: 0 clipped text",
+          "ok": true
+        },
+        {
+          "label": "reduced-motion-1440x900 load: 0 overlapping primary controls",
+          "ok": true
+        },
+        {
+          "label": "reduced-motion-1440x900 load: 0 primary controls off-screen horizontally",
+          "ok": true
+        },
+        {
+          "label": "reduced-motion-1440x900 end: <canvas> renders with non-zero bounding box",
+          "ok": true
+        },
+        {
+          "label": "reduced-motion-1440x900 end: canvas has a live WebGL context (or declared fallback)",
+          "ok": true,
+          "detail": "[{\"w\":1440,\"h\":900,\"bw\":1440,\"bh\":900,\"gl\":true,\"hidden\":false}]"
+        },
+        {
+          "label": "reduced-motion-1440x900 end: 0 horizontal overflow",
+          "ok": true
+        },
+        {
+          "label": "reduced-motion-1440x900 end: 0 clipped text",
+          "ok": true
+        },
+        {
+          "label": "reduced-motion-1440x900 end: 0 overlapping primary controls",
+          "ok": true
+        },
+        {
+          "label": "reduced-motion-1440x900 end: 0 primary controls off-screen horizontally",
+          "ok": true
+        },
+        {
+          "label": "reduced-motion-1440x900: 0 console.error",
+          "ok": true
+        },
+        {
+          "label": "reduced-motion-1440x900: 0 uncaught page errors",
+          "ok": true
+        },
+        {
+          "label": "reduced-motion-1440x900: 0 failed network requests",
+          "ok": true
+        },
+        {
+          "label": "reduced-motion-1440x900: 0 WebGL fatal errors",
+          "ok": true
+        }
+      ],
+      "failures": []
+    },
+    "ui-data:reduced-motion-1440x900": {
+      "status": "PASS",
+      "checks": [
+        {
+          "label": "reduced-motion-1440x900: headline shows \"46 of 53\"",
+          "ok": true,
+          "detail": "headline text: \"Yes. 46 of 53 hosts won more gold at home. Yes. 46 of 53 hosts won more gold at home.\""
+        },
+        {
+          "label": "reduced-motion-1440x900: no headline drift vs \"of 53\"",
+          "ok": true
+        },
+        {
+          "label": "reduced-motion-1440x900: stat-since-1992 shows \"19 of 19\"",
+          "ok": true,
+          "detail": "text: \"YES·19 OF 19 SINCE 1992\""
+        },
+        {
+          "label": "reduced-motion-1440x900: Summer headline consistent with 26 of 29",
+          "ok": true,
+          "detail": "counts on page: 9 of 9, 26 of 29"
+        },
+        {
+          "label": "reduced-motion-1440x900: Winter headline consistent with 20 of 24",
+          "ok": true,
+          "detail": "counts on page: 10 of 10, 20 of 24"
+        },
+        {
+          "label": "reduced-motion-1440x900: select Paris 2024 from medal wall",
+          "ok": true
+        },
+        {
+          "label": "reduced-motion-1440x900: Paris 2024 is the selected host",
+          "ok": true,
+          "detail": "selected text: All Countries ▾ All Countries. Now showing Paris 2024  2024-summer"
+        },
+        {
+          "label": "reduced-motion-1440x900: Paris 2024 before gold readout = 10",
+          "ok": true,
+          "detail": "readout-before: \"NORMAL GAMES (AWAY) · 2020 10 GOLD 12 SILVER 11 BRONZE 33 TOTAL\""
+        },
+        {
+          "label": "reduced-motion-1440x900: Paris 2024 home gold readout = 16",
+          "ok": true,
+          "detail": "readout-home: \"HOSTING AT HOME · 2024 16 GOLD 26 SILVER 22 BRONZE 64 TOTAL +60% GOLD · 1.6×\""
+        },
+        {
+          "label": "reduced-motion-1440x900: select Milano Cortina 2026 from medal wall",
+          "ok": true
+        },
+        {
+          "label": "reduced-motion-1440x900: Milano Cortina 2026 is the selected host",
+          "ok": true,
+          "detail": "selected text: Milano 2026 ▾ All Countries. Now showing Milano Cortina 2026  2026-winter"
+        },
+        {
+          "label": "reduced-motion-1440x900: Milano Cortina 2026 before gold readout = 2",
+          "ok": true,
+          "detail": "readout-before: \"NORMAL GAMES (AWAY) · 2022 2 GOLD 7 SILVER 8 BRONZE 17 TOTAL\""
+        },
+        {
+          "label": "reduced-motion-1440x900: Milano Cortina 2026 home gold readout = 10",
+          "ok": true,
+          "detail": "readout-home: \"HOSTING AT HOME · 2026 10 GOLD 6 SILVER 14 BRONZE 30 TOTAL +400% GOLD · 5.0×\""
+        },
+        {
+          "label": "reduced-motion-1440x900: select Montreal 1976 from medal wall",
+          "ok": true
+        },
+        {
+          "label": "reduced-motion-1440x900: Montreal 1976 is the selected host",
+          "ok": true,
+          "detail": "selected text: Montreal 1976 ▾ All Countries. Now showing Montreal 1976  1976-summer"
+        },
+        {
+          "label": "reduced-motion-1440x900: Montreal 1976 before gold readout = 0",
+          "ok": true,
+          "detail": "readout-before: \"NORMAL GAMES (AWAY) · 1972 0 GOLD 2 SILVER 3 BRONZE 5 TOTAL\""
+        },
+        {
+          "label": "reduced-motion-1440x900: Montreal 1976 home gold readout = 0",
+          "ok": true,
+          "detail": "readout-home: \"HOSTING AT HOME · 1976 0 GOLD 5 SILVER 6 BRONZE 11 TOTAL SAME GOLD\""
+        },
+        {
+          "label": "reduced-motion-1440x900: Montreal 1976 shows 0 golds",
+          "ok": true,
+          "detail": "stage readout: \"\""
+        },
+        {
+          "label": "reduced-motion-1440x900: Silver headline shows \"38 of 53\"",
+          "ok": true,
+          "detail": "counts: 38 of 53, 38 of 53"
+        },
+        {
+          "label": "reduced-motion-1440x900: Bronze headline shows \"33 of 53\"",
+          "ok": true,
+          "detail": "counts: 33 of 53, 33 of 53"
+        },
+        {
+          "label": "reduced-motion-1440x900: Gold headline shows \"46 of 53\"",
+          "ok": true,
+          "detail": "counts: 46 of 53, 46 of 53"
+        }
+      ],
+      "failures": []
+    },
+    "ux:reduced-motion-1440x900": {
+      "status": "PASS",
+      "checks": [
+        {
+          "label": "reduced-motion-1440x900: GUEST ↔ HOST toggle found",
+          "ok": true
+        },
+        {
+          "label": "reduced-motion-1440x900: flipping GUEST ↔ HOST changes state",
+          "ok": true,
+          "detail": "aria/state true → false, dom changed: true, canvas changed: false"
+        },
+        {
+          "label": "reduced-motion-1440x900: GUEST ↔ HOST toggle state attribute flips",
+          "ok": true,
+          "detail": "true → false"
+        },
+        {
+          "label": "reduced-motion-1440x900: flipping back restores GUEST ↔ HOST state",
+          "ok": true,
+          "detail": "false → true"
+        },
+        {
+          "label": "reduced-motion-1440x900 after GUEST ↔ HOST: 0 horizontal overflow",
+          "ok": true
+        },
+        {
+          "label": "reduced-motion-1440x900 after GUEST ↔ HOST: 0 clipped text",
+          "ok": true
+        },
+        {
+          "label": "reduced-motion-1440x900 after GUEST ↔ HOST: 0 overlapping primary controls",
+          "ok": true
+        },
+        {
+          "label": "reduced-motion-1440x900 after GUEST ↔ HOST: 0 primary controls off-screen horizontally",
+          "ok": true
+        },
+        {
+          "label": "reduced-motion-1440x900: \"Shuffle Luck\" button found",
+          "ok": true
+        },
+        {
+          "label": "reduced-motion-1440x900: \"Shuffle Luck\" updates DOM state",
+          "ok": true,
+          "detail": "dom changed: true"
+        },
+        {
+          "label": "reduced-motion-1440x900 after Shuffle Luck: 0 horizontal overflow",
+          "ok": true
+        },
+        {
+          "label": "reduced-motion-1440x900 after Shuffle Luck: 0 clipped text",
+          "ok": true
+        },
+        {
+          "label": "reduced-motion-1440x900 after Shuffle Luck: 0 overlapping primary controls",
+          "ok": true
+        },
+        {
+          "label": "reduced-motion-1440x900 after Shuffle Luck: 0 primary controls off-screen horizontally",
+          "ok": true
+        },
+        {
+          "label": "reduced-motion-1440x900: Before · Home · After toggle found",
+          "ok": true
+        },
+        {
+          "label": "reduced-motion-1440x900: Before · Home · After changes DOM or canvas",
+          "ok": true,
+          "detail": "dom changed: true, canvas changed: false"
+        },
+        {
+          "label": "reduced-motion-1440x900: before/after plinth readouts present",
+          "ok": true
+        },
+        {
+          "label": "reduced-motion-1440x900: readout-after rendered in Before · Home · After",
+          "ok": true,
+          "detail": "AFTER NO GAMES YET"
+        },
+        {
+          "label": "reduced-motion-1440x900 after Before · Home · After: 0 horizontal overflow",
+          "ok": true
+        },
+        {
+          "label": "reduced-motion-1440x900 after Before · Home · After: 0 clipped text",
+          "ok": true
+        },
+        {
+          "label": "reduced-motion-1440x900 after Before · Home · After: 0 overlapping primary controls",
+          "ok": true
+        },
+        {
+          "label": "reduced-motion-1440x900 after Before · Home · After: 0 primary controls off-screen horizontally",
+          "ok": true
+        },
+        {
+          "label": "reduced-motion-1440x900: 55-Host Medal Wall opens",
+          "ok": true
+        },
+        {
+          "label": "reduced-motion-1440x900: Medal Wall has 55 host items",
+          "ok": true,
+          "detail": "found 55"
+        },
+        {
+          "label": "reduced-motion-1440x900 medal wall: 0 horizontal overflow",
+          "ok": true
+        },
+        {
+          "label": "reduced-motion-1440x900 medal wall: 0 clipped text",
+          "ok": true
+        },
+        {
+          "label": "reduced-motion-1440x900 medal wall: 0 overlapping primary controls",
+          "ok": true
+        },
+        {
+          "label": "reduced-motion-1440x900 medal wall: 0 primary controls off-screen horizontally",
+          "ok": true
+        },
+        {
+          "label": "reduced-motion-1440x900: Summer season filter found",
+          "ok": true
+        },
+        {
+          "label": "reduced-motion-1440x900: Summer filter changes state",
+          "ok": true,
+          "detail": "state attr true"
+        },
+        {
+          "label": "reduced-motion-1440x900 Summer filter: 0 horizontal overflow",
+          "ok": true
+        },
+        {
+          "label": "reduced-motion-1440x900 Summer filter: 0 clipped text",
+          "ok": true
+        },
+        {
+          "label": "reduced-motion-1440x900 Summer filter: 0 overlapping primary controls",
+          "ok": true
+        },
+        {
+          "label": "reduced-motion-1440x900 Summer filter: 0 primary controls off-screen horizontally",
+          "ok": true
+        },
+        {
+          "label": "reduced-motion-1440x900: Winter season filter found",
+          "ok": true
+        },
+        {
+          "label": "reduced-motion-1440x900: Winter filter changes state",
+          "ok": true,
+          "detail": "state attr true"
+        },
+        {
+          "label": "reduced-motion-1440x900 Winter filter: 0 horizontal overflow",
+          "ok": true
+        },
+        {
+          "label": "reduced-motion-1440x900 Winter filter: 0 clipped text",
+          "ok": true
+        },
+        {
+          "label": "reduced-motion-1440x900 Winter filter: 0 overlapping primary controls",
+          "ok": true
+        },
+        {
+          "label": "reduced-motion-1440x900 Winter filter: 0 primary controls off-screen horizontally",
+          "ok": true
+        },
+        {
+          "label": "reduced-motion-1440x900 after selecting Paris 2024: 0 horizontal overflow",
+          "ok": true
+        },
+        {
+          "label": "reduced-motion-1440x900 after selecting Paris 2024: 0 clipped text",
+          "ok": true
+        },
+        {
+          "label": "reduced-motion-1440x900 after selecting Paris 2024: 0 overlapping primary controls",
+          "ok": true
+        },
+        {
+          "label": "reduced-motion-1440x900 after selecting Paris 2024: 0 primary controls off-screen horizontally",
+          "ok": true
+        },
+        {
+          "label": "reduced-motion-1440x900 after selecting Montreal 1976: 0 horizontal overflow",
+          "ok": true
+        },
+        {
+          "label": "reduced-motion-1440x900 after selecting Montreal 1976: 0 clipped text",
+          "ok": true
+        },
+        {
+          "label": "reduced-motion-1440x900 after selecting Montreal 1976: 0 overlapping primary controls",
+          "ok": true
+        },
+        {
+          "label": "reduced-motion-1440x900 after selecting Montreal 1976: 0 primary controls off-screen horizontally",
+          "ok": true
+        },
+        {
+          "label": "reduced-motion-1440x900: Silver medal selector found",
+          "ok": true
+        },
+        {
+          "label": "reduced-motion-1440x900: Silver selector changes DOM/canvas state",
+          "ok": true
+        },
+        {
+          "label": "reduced-motion-1440x900 Silver: 0 horizontal overflow",
+          "ok": true
+        },
+        {
+          "label": "reduced-motion-1440x900 Silver: 0 clipped text",
+          "ok": true
+        },
+        {
+          "label": "reduced-motion-1440x900 Silver: 0 overlapping primary controls",
+          "ok": true
+        },
+        {
+          "label": "reduced-motion-1440x900 Silver: 0 primary controls off-screen horizontally",
+          "ok": true
+        },
+        {
+          "label": "reduced-motion-1440x900: Bronze medal selector found",
+          "ok": true
+        },
+        {
+          "label": "reduced-motion-1440x900: Bronze selector changes DOM/canvas state",
+          "ok": true
+        },
+        {
+          "label": "reduced-motion-1440x900 Bronze: 0 horizontal overflow",
+          "ok": true
+        },
+        {
+          "label": "reduced-motion-1440x900 Bronze: 0 clipped text",
+          "ok": true
+        },
+        {
+          "label": "reduced-motion-1440x900 Bronze: 0 overlapping primary controls",
+          "ok": true
+        },
+        {
+          "label": "reduced-motion-1440x900 Bronze: 0 primary controls off-screen horizontally",
+          "ok": true
+        },
+        {
+          "label": "reduced-motion-1440x900: Gold medal selector found",
+          "ok": true
+        },
+        {
+          "label": "reduced-motion-1440x900: Gold selector changes DOM/canvas state",
+          "ok": true
+        },
+        {
+          "label": "reduced-motion-1440x900 Gold: 0 horizontal overflow",
+          "ok": true
+        },
+        {
+          "label": "reduced-motion-1440x900 Gold: 0 clipped text",
+          "ok": true
+        },
+        {
+          "label": "reduced-motion-1440x900 Gold: 0 overlapping primary controls",
+          "ok": true
+        },
+        {
+          "label": "reduced-motion-1440x900 Gold: 0 primary controls off-screen horizontally",
+          "ok": true
+        },
+        {
+          "label": "reduced-motion-1440x900: Judge vs. Stopwatch opens",
+          "ok": true
+        },
+        {
+          "label": "reduced-motion-1440x900: Judge vs. Stopwatch panel shows Judge and Stopwatch",
+          "ok": true,
+          "detail": "JUDGED 0.0% → 0.0% 0 OF 100 MEDALS 0.0 POINTS TIMED 1.3% → 3.2% 10 OF 309 MEDALS +1.9 POINTS 1972 1976 1972 1976 GUEST HOST 1 DISC = 1% Judge vs. Stopwatch: sha"
+        },
+        {
+          "label": "reduced-motion-1440x900: Judge vs. Stopwatch has no NaN/undefined",
+          "ok": true,
+          "detail": "JUDGED 0.0% → 0.0% 0 OF 100 MEDALS 0.0 POINTS TIMED 1.3% → 3.2% 10 OF 309 MEDALS +1.9 POINTS 1972 1976 1972 1976 GUEST HOST 1 DISC = 1% Judge vs. Stopwatch: sha"
+        },
+        {
+          "label": "reduced-motion-1440x900 Judge vs. Stopwatch: 0 horizontal overflow",
+          "ok": true
+        },
+        {
+          "label": "reduced-motion-1440x900 Judge vs. Stopwatch: 0 clipped text",
+          "ok": true
+        },
+        {
+          "label": "reduced-motion-1440x900 Judge vs. Stopwatch: 0 overlapping primary controls",
+          "ok": true
+        },
+        {
+          "label": "reduced-motion-1440x900 Judge vs. Stopwatch: 0 primary controls off-screen horizontally",
+          "ok": true
+        }
+      ],
+      "failures": []
+    }
+  },
+  "dataset": {
+    "hostsFile": "/workspace/olympic-host-advantage/data-pipeline/olympics.json",
+    "statsFile": "/workspace/olympic-host-advantage/stats_summary.json",
+    "totalHosts": 55,
+    "gold": {
+      "more": 46,
+      "same": 4,
+      "fewer": 3,
+      "n": 53,
+      "text": "46 of 53"
+    },
+    "goldSince1992": {
+      "more": 19,
+      "same": 0,
+      "fewer": 0,
+      "n": 19,
+      "text": "19 of 19"
+    },
+    "silver": {
+      "more": 38,
+      "same": 5,
+      "fewer": 10,
+      "n": 53,
+      "text": "38 of 53"
+    },
+    "bronze": {
+      "more": 33,
+      "same": 9,
+      "fewer": 11,
+      "n": 53,
+      "text": "33 of 53"
+    },
+    "bronzeSince1992": {
+      "more": 9,
+      "same": 4,
+      "fewer": 6,
+      "n": 19,
+      "text": "9 of 19"
+    },
+    "totalMedals": {
+      "more": 48,
+      "same": 0,
+      "fewer": 5,
+      "n": 53,
+      "text": "48 of 53"
+    },
+    "summerGold": {
+      "more": 26,
+      "same": 2,
+      "fewer": 1,
+      "n": 29,
+      "text": "26 of 29"
+    },
+    "winterGold": {
+      "more": 20,
+      "same": 2,
+      "fewer": 2,
+      "n": 24,
+      "text": "20 of 24"
+    },
+    "summerGoldSince1992": {
+      "more": 9,
+      "same": 0,
+      "fewer": 0,
+      "n": 9,
+      "text": "9 of 9"
+    },
+    "winterGoldSince1992": {
+      "more": 10,
+      "same": 0,
+      "fewer": 0,
+      "n": 10,
+      "text": "10 of 10"
+    },
+    "examples": {
+      "paris2024": {
+        "label": "Paris 2024",
+        "season": "Summer",
+        "country": "France",
+        "before": {
+          "gold": 10,
+          "silver": 12,
+          "bronze": 11,
+          "total": 33
+        },
+        "home": {
+          "gold": 16,
+          "silver": 26,
+          "bronze": 22,
+          "total": 64
+        },
+        "after": null
+      },
+      "milanoCortina2026": {
+        "label": "Milano Cortina 2026",
+        "season": "Winter",
+        "country": "Italy",
+        "before": {
+          "gold": 2,
+          "silver": 7,
+          "bronze": 8,
+          "total": 17
+        },
+        "home": {
+          "gold": 10,
+          "silver": 6,
+          "bronze": 14,
+          "total": 30
+        },
+        "after": null
+      },
+      "montreal1976": {
+        "label": "Montreal 1976",
+        "season": "Summer",
+        "country": "Canada",
+        "before": {
+          "gold": 0,
+          "silver": 2,
+          "bronze": 3,
+          "total": 5
+        },
+        "home": {
+          "gold": 0,
+          "silver": 5,
+          "bronze": 6,
+          "total": 11
+        },
+        "after": {
+          "gold": 0,
+          "silver": 0,
+          "bronze": 0,
+          "total": 0,
+          "competed": false
+        }
+      },
+      "calgary1988": {
+        "label": "Calgary 1988",
+        "season": "Winter",
+        "country": "Canada",
+        "before": {
+          "gold": 2,
+          "silver": 1,
+          "bronze": 1,
+          "total": 4
+        },
+        "home": {
+          "gold": 0,
+          "silver": 2,
+          "bronze": 3,
+          "total": 5
+        },
+        "after": {
+          "gold": 2,
+          "silver": 3,
+          "bronze": 2,
+          "total": 7,
+          "competed": true
+        }
+      }
+    },
+    "luckDefault": {
+      "observedWins": 46,
+      "atLeastAsExtreme": 0,
+      "p": 0.0001,
+      "maxTrial": 38,
+      "verdict": "not-luck",
+      "trials": 10000
+    },
+    "judgedVsTimed": {
+      "summer": {
+        "hosts": 12,
+        "judgedUp": 11,
+        "judgedMedianPp": 1.449975,
+        "timedUp": 9,
+        "timedMedianPp": 0.908471
+      },
+      "winter": {
+        "hosts": 12,
+        "judgedUp": 8,
+        "judgedMedianPp": 7.179487,
+        "timedUp": 7,
+        "timedMedianPp": 0.884988
+      }
+    },
+    "luckVerdicts": {
+      "not-luck": 74,
+      "probably-not-luck": 16,
+      "could-be-luck": 6
+    },
+    "luckCouldBeLuck": [
+      "winter|exclude|prev|bronze|share",
+      "winter|exclude|surrounding|bronze|count",
+      "winter|exclude|surrounding|bronze|share",
+      "winter|include|prev|bronze|share",
+      "winter|include|surrounding|bronze|count",
+      "winter|include|surrounding|bronze|share"
+    ],
+    "absenceLabels": [
+      "1900-summer|absent-after",
+      "1936-summer|absent-after",
+      "1976-summer|absent-after",
+      "1980-summer|absent-after",
+      "1984-summer|absent-before",
+      "1936-winter|absent-after"
+    ],
+    "china": {
+      "judged": "14 → 34 → 27",
+      "objective": "12 → 16 → 27",
+      "judgedSportSplitBeforeHome": "14 → 34"
+    }
+  },
+  "screenshots": [
+    "/workspace/olympic-host-advantage/qa-artifacts/desktop/01-load-host-switch.png",
+    "/workspace/olympic-host-advantage/qa-artifacts/desktop/02-mode-flipped.png",
+    "/workspace/olympic-host-advantage/qa-artifacts/desktop/03-luck.png",
+    "/workspace/olympic-host-advantage/qa-artifacts/desktop/04-luck-shuffled.png",
+    "/workspace/olympic-host-advantage/qa-artifacts/desktop/05-before-home-after.png",
+    "/workspace/olympic-host-advantage/qa-artifacts/desktop/06-medal-wall.png",
+    "/workspace/olympic-host-advantage/qa-artifacts/desktop/07-season-summer.png",
+    "/workspace/olympic-host-advantage/qa-artifacts/desktop/08-season-winter.png",
+    "/workspace/olympic-host-advantage/qa-artifacts/desktop/09-host-paris-2024.png",
+    "/workspace/olympic-host-advantage/qa-artifacts/desktop/10-host-milano-cortina-2026.png",
+    "/workspace/olympic-host-advantage/qa-artifacts/desktop/11-host-montreal-1976.png",
+    "/workspace/olympic-host-advantage/qa-artifacts/desktop/12-medal-silver.png",
+    "/workspace/olympic-host-advantage/qa-artifacts/desktop/13-medal-bronze.png",
+    "/workspace/olympic-host-advantage/qa-artifacts/desktop/14-medal-gold.png",
+    "/workspace/olympic-host-advantage/qa-artifacts/desktop/15-judge-vs-stopwatch.png",
+    "/workspace/olympic-host-advantage/qa-artifacts/mobile/01-load-host-switch.png",
+    "/workspace/olympic-host-advantage/qa-artifacts/mobile/02-mode-flipped.png",
+    "/workspace/olympic-host-advantage/qa-artifacts/mobile/03-luck.png",
+    "/workspace/olympic-host-advantage/qa-artifacts/mobile/04-luck-shuffled.png",
+    "/workspace/olympic-host-advantage/qa-artifacts/mobile/05-before-home-after.png",
+    "/workspace/olympic-host-advantage/qa-artifacts/mobile/06-medal-wall.png",
+    "/workspace/olympic-host-advantage/qa-artifacts/mobile/07-season-summer.png",
+    "/workspace/olympic-host-advantage/qa-artifacts/mobile/08-season-winter.png",
+    "/workspace/olympic-host-advantage/qa-artifacts/mobile/09-host-paris-2024.png",
+    "/workspace/olympic-host-advantage/qa-artifacts/mobile/10-host-milano-cortina-2026.png",
+    "/workspace/olympic-host-advantage/qa-artifacts/mobile/11-host-montreal-1976.png",
+    "/workspace/olympic-host-advantage/qa-artifacts/mobile/12-medal-silver.png",
+    "/workspace/olympic-host-advantage/qa-artifacts/mobile/13-medal-bronze.png",
+    "/workspace/olympic-host-advantage/qa-artifacts/mobile/14-medal-gold.png",
+    "/workspace/olympic-host-advantage/qa-artifacts/mobile/15-judge-vs-stopwatch.png"
+  ],
+  "missingTestIds": [
+    "luck-count|luck-sample",
+    "luck-panel",
+    "readout",
+    "wall-grid|wall|medal-wall"
+  ],
+  "fallbackSelectorsUsed": [],
+  "warnings": [
+    "missing data-testid contract hooks (fallbacks used where possible): luck-count|luck-sample, luck-panel, readout, wall-grid|wall|medal-wall"
+  ],
+  "server": {
+    "url": "http://127.0.0.1:34941/",
+    "dist": "/workspace/olympic-host-advantage/app/dist",
+    "spaFallback": false
+  },
+  "failedGates": [],
+  "finishedAt": "2026-12-24T07:11:12.605Z"
+}

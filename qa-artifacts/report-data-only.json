@@ -1,0 +1,428 @@
+{
+  "harness": "qa-olympics",
+  "startedAt": "2026-12-24T06:08:31.618Z",
+  "mode": "data-only",
+  "options": {
+    "dist": "/workspace/olympic-host-advantage/app/dist",
+    "artifacts": "/workspace/olympic-host-advantage/qa-artifacts"
+  },
+  "overall": "PASS",
+  "gates": {
+    "data-truth": {
+      "status": "PASS",
+      "checks": [
+        {
+          "label": "host dataset found",
+          "ok": true,
+          "detail": "/workspace/olympic-host-advantage/data-pipeline/olympics.json"
+        },
+        {
+          "label": "host dataset exposes games[] (olympics.json) or hosts[] (olympic_hosts.json)",
+          "ok": true,
+          "detail": "/workspace/olympic-host-advantage/data-pipeline/olympics.json"
+        },
+        {
+          "label": "dataset schema: games",
+          "ok": true,
+          "detail": "/workspace/olympic-host-advantage/data-pipeline/olympics.json"
+        },
+        {
+          "label": "host ids are unique (season disambiguates 1924/1980/1984)",
+          "ok": true
+        },
+        {
+          "label": "host schema has id, year, season, city, country, gold, t_0, t_minus_1",
+          "ok": true
+        },
+        {
+          "label": "stats_summary.json found",
+          "ok": true,
+          "detail": "/workspace/olympic-host-advantage/stats_summary.json"
+        },
+        {
+          "label": "total hosts = 55",
+          "ok": true,
+          "detail": "computed 55"
+        },
+        {
+          "label": "gold all hosts recomputed from hosts == stats_summary",
+          "ok": true,
+          "detail": "hosts: 46/53, stats: 46/53"
+        },
+        {
+          "label": "gold since 1992 recomputed from hosts == stats_summary",
+          "ok": true,
+          "detail": "hosts: 19/19, stats: 19/19"
+        },
+        {
+          "label": "silver all hosts recomputed from hosts == stats_summary",
+          "ok": true,
+          "detail": "hosts: 38/53, stats: 38/53"
+        },
+        {
+          "label": "bronze all hosts recomputed from hosts == stats_summary",
+          "ok": true,
+          "detail": "hosts: 33/53, stats: 33/53"
+        },
+        {
+          "label": "bronze since 1992 recomputed from hosts == stats_summary",
+          "ok": true,
+          "detail": "hosts: 9/19, stats: 9/19"
+        },
+        {
+          "label": "total medals all hosts recomputed from hosts == stats_summary",
+          "ok": true,
+          "detail": "hosts: 48/53, stats: 48/53"
+        },
+        {
+          "label": "summer gold recomputed from hosts == stats_summary",
+          "ok": true,
+          "detail": "hosts: 26/29, stats: 26/29"
+        },
+        {
+          "label": "winter gold recomputed from hosts == stats_summary",
+          "ok": true,
+          "detail": "hosts: 20/24, stats: 20/24"
+        },
+        {
+          "label": "headline.all_games agrees",
+          "ok": true,
+          "detail": "headline 46/53, computed 46/53"
+        },
+        {
+          "label": "headline.since_1992 agrees",
+          "ok": true,
+          "detail": "headline 19/19, computed 19/19"
+        },
+        {
+          "label": "data-pipeline/olympics.json agrees with olympic_hosts.json (home + before, all hosts)",
+          "ok": true
+        },
+        {
+          "label": "luck slice all|include|prev|gold|count == recomputed",
+          "ok": true,
+          "detail": "slice 46/4/3 of 53, recomputed 46/4/3 of 53"
+        },
+        {
+          "label": "luck slice all|exclude|prev|gold|count == recomputed",
+          "ok": true,
+          "detail": "slice 43/4/3 of 50, recomputed 43/4/3 of 50"
+        },
+        {
+          "label": "luck slice summer|include|prev|gold|count == recomputed",
+          "ok": true,
+          "detail": "slice 26/2/1 of 29, recomputed 26/2/1 of 29"
+        },
+        {
+          "label": "luck slice winter|include|prev|gold|count == recomputed",
+          "ok": true,
+          "detail": "slice 20/2/2 of 24, recomputed 20/2/2 of 24"
+        },
+        {
+          "label": "luck slice all|include|prev|silver|count == recomputed",
+          "ok": true,
+          "detail": "slice 38/5/10 of 53, recomputed 38/5/10 of 53"
+        },
+        {
+          "label": "luck slice all|include|prev|bronze|count == recomputed",
+          "ok": true,
+          "detail": "slice 33/9/11 of 53, recomputed 33/9/11 of 53"
+        },
+        {
+          "label": "luck slice all|include|prev|total|count == recomputed",
+          "ok": true,
+          "detail": "slice 48/0/5 of 53, recomputed 48/0/5 of 53"
+        },
+        {
+          "label": "luck trials = 10000",
+          "ok": true,
+          "detail": "got 10000"
+        },
+        {
+          "label": "exactly 6 luck slices are \"could-be-luck\", all Winter bronze",
+          "ok": true,
+          "detail": "got 6: winter|exclude|prev|bronze|share, winter|exclude|surrounding|bronze|count, winter|exclude|surrounding|bronze|share, winter|include|prev|bronze|share, winter|include|surrounding|bronze|count, winter|include|surrounding|bronze|share"
+        },
+        {
+          "label": "every \"could-be-luck\" slice is Winter bronze",
+          "ok": true,
+          "detail": "winter|exclude|prev|bronze|share, winter|exclude|surrounding|bronze|count, winter|exclude|surrounding|bronze|share, winter|include|prev|bronze|share, winter|include|surrounding|bronze|count, winter|include|surrounding|bronze|share"
+        },
+        {
+          "label": "all 96 luck verdicts match p thresholds (<0.01 / <0.05 / else)",
+          "ok": true
+        },
+        {
+          "label": "\"Didn't compete\" absence labels on exactly 6 host entries (1900/1936S/1976/1980 after, 1984 before, 1936W after)",
+          "ok": true,
+          "detail": "got 6: 1900-summer|absent-after, 1936-summer|absent-after, 1976-summer|absent-after, 1980-summer|absent-after, 1984-summer|absent-before, 1936-winter|absent-after"
+        },
+        {
+          "label": "\"Didn't compete\" labels agree with competed=false on before/after snapshots",
+          "ok": true
+        },
+        {
+          "label": "China 2008 judged sportSplit 2004 → 2008 = 14 → 34",
+          "ok": true,
+          "detail": "got 14 → 34"
+        },
+        {
+          "label": "China judged medals 2004 → 2008 → 2012 = 14 → 34 → 27",
+          "ok": true,
+          "detail": "finding says 14 → 34 → 27"
+        },
+        {
+          "label": "China objective medals 2004 → 2008 → 2012 = 12 → 16 → 27",
+          "ok": true,
+          "detail": "finding says 12 → 16 → 27"
+        },
+        {
+          "label": "brief fact: headline gold = 46 of 53",
+          "ok": true
+        },
+        {
+          "label": "brief fact: gold since 1992 = 19 of 19",
+          "ok": true
+        },
+        {
+          "label": "brief fact: Paris 2024 gold before→home = 10 → 16",
+          "ok": true
+        },
+        {
+          "label": "brief fact: Paris 2024 medals before→home = 33 → 64",
+          "ok": true
+        },
+        {
+          "label": "brief fact: Milano Cortina 2026 gold before→home = 2 → 10",
+          "ok": true
+        },
+        {
+          "label": "brief fact: Milano Cortina 2026 medals before→home = 17 → 30",
+          "ok": true
+        },
+        {
+          "label": "brief fact: Montreal 1976 home golds = 0",
+          "ok": true
+        }
+      ],
+      "failures": []
+    }
+  },
+  "dataset": {
+    "hostsFile": "/workspace/olympic-host-advantage/data-pipeline/olympics.json",
+    "statsFile": "/workspace/olympic-host-advantage/stats_summary.json",
+    "totalHosts": 55,
+    "gold": {
+      "more": 46,
+      "same": 4,
+      "fewer": 3,
+      "n": 53,
+      "text": "46 of 53"
+    },
+    "goldSince1992": {
+      "more": 19,
+      "same": 0,
+      "fewer": 0,
+      "n": 19,
+      "text": "19 of 19"
+    },
+    "silver": {
+      "more": 38,
+      "same": 5,
+      "fewer": 10,
+      "n": 53,
+      "text": "38 of 53"
+    },
+    "bronze": {
+      "more": 33,
+      "same": 9,
+      "fewer": 11,
+      "n": 53,
+      "text": "33 of 53"
+    },
+    "bronzeSince1992": {
+      "more": 9,
+      "same": 4,
+      "fewer": 6,
+      "n": 19,
+      "text": "9 of 19"
+    },
+    "totalMedals": {
+      "more": 48,
+      "same": 0,
+      "fewer": 5,
+      "n": 53,
+      "text": "48 of 53"
+    },
+    "summerGold": {
+      "more": 26,
+      "same": 2,
+      "fewer": 1,
+      "n": 29,
+      "text": "26 of 29"
+    },
+    "winterGold": {
+      "more": 20,
+      "same": 2,
+      "fewer": 2,
+      "n": 24,
+      "text": "20 of 24"
+    },
+    "summerGoldSince1992": {
+      "more": 9,
+      "same": 0,
+      "fewer": 0,
+      "n": 9,
+      "text": "9 of 9"
+    },
+    "winterGoldSince1992": {
+      "more": 10,
+      "same": 0,
+      "fewer": 0,
+      "n": 10,
+      "text": "10 of 10"
+    },
+    "examples": {
+      "paris2024": {
+        "label": "Paris 2024",
+        "season": "Summer",
+        "country": "France",
+        "before": {
+          "gold": 10,
+          "silver": 12,
+          "bronze": 11,
+          "total": 33
+        },
+        "home": {
+          "gold": 16,
+          "silver": 26,
+          "bronze": 22,
+          "total": 64
+        },
+        "after": null
+      },
+      "milanoCortina2026": {
+        "label": "Milano Cortina 2026",
+        "season": "Winter",
+        "country": "Italy",
+        "before": {
+          "gold": 2,
+          "silver": 7,
+          "bronze": 8,
+          "total": 17
+        },
+        "home": {
+          "gold": 10,
+          "silver": 6,
+          "bronze": 14,
+          "total": 30
+        },
+        "after": null
+      },
+      "montreal1976": {
+        "label": "Montreal 1976",
+        "season": "Summer",
+        "country": "Canada",
+        "before": {
+          "gold": 0,
+          "silver": 2,
+          "bronze": 3,
+          "total": 5
+        },
+        "home": {
+          "gold": 0,
+          "silver": 5,
+          "bronze": 6,
+          "total": 11
+        },
+        "after": {
+          "gold": 0,
+          "silver": 0,
+          "bronze": 0,
+          "total": 0,
+          "competed": false
+        }
+      },
+      "calgary1988": {
+        "label": "Calgary 1988",
+        "season": "Winter",
+        "country": "Canada",
+        "before": {
+          "gold": 2,
+          "silver": 1,
+          "bronze": 1,
+          "total": 4
+        },
+        "home": {
+          "gold": 0,
+          "silver": 2,
+          "bronze": 3,
+          "total": 5
+        },
+        "after": {
+          "gold": 2,
+          "silver": 3,
+          "bronze": 2,
+          "total": 7,
+          "competed": true
+        }
+      }
+    },
+    "luckDefault": {
+      "observedWins": 46,
+      "atLeastAsExtreme": 0,
+      "p": 0.0001,
+      "maxTrial": 38,
+      "verdict": "not-luck",
+      "trials": 10000
+    },
+    "judgedVsTimed": {
+      "summer": {
+        "hosts": 12,
+        "judgedUp": 11,
+        "judgedMedianPp": 1.449975,
+        "timedUp": 9,
+        "timedMedianPp": 0.908471
+      },
+      "winter": {
+        "hosts": 12,
+        "judgedUp": 8,
+        "judgedMedianPp": 7.179487,
+        "timedUp": 7,
+        "timedMedianPp": 0.884988
+      }
+    },
+    "luckVerdicts": {
+      "not-luck": 74,
+      "probably-not-luck": 16,
+      "could-be-luck": 6
+    },
+    "luckCouldBeLuck": [
+      "winter|exclude|prev|bronze|share",
+      "winter|exclude|surrounding|bronze|count",
+      "winter|exclude|surrounding|bronze|share",
+      "winter|include|prev|bronze|share",
+      "winter|include|surrounding|bronze|count",
+      "winter|include|surrounding|bronze|share"
+    ],
+    "absenceLabels": [
+      "1900-summer|absent-after",
+      "1936-summer|absent-after",
+      "1976-summer|absent-after",
+      "1980-summer|absent-after",
+      "1984-summer|absent-before",
+      "1936-winter|absent-after"
+    ],
+    "china": {
+      "judged": "14 → 34 → 27",
+      "objective": "12 → 16 → 27",
+      "judgedSportSplitBeforeHome": "14 → 34"
+    }
+  },
+  "screenshots": [],
+  "missingTestIds": [],
+  "fallbackSelectorsUsed": [],
+  "warnings": [],
+  "failedGates": [],
+  "finishedAt": "2026-12-24T06:08:31.643Z"
+}
