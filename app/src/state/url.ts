@@ -44,8 +44,11 @@ export function toSearch(s: AppState, current: string): string {
     if (v === DEFAULT_STATE[FIELD[p]]) q.delete(p)
     else q.set(p, v)
   }
-  if (s.scope === 'all') q.delete('game')
-  else q.set('game', s.scope === 'usa' ? 'usa' : s.gameId)
+  // The podium always shows one Games, whatever the scope, so a link must name it unless it is the default.
+  const single = s.scope === 'game' || (s.mode === 'podium' && s.gameId !== DEFAULT_STATE.gameId)
+  if (single) q.set('game', s.gameId)
+  else if (s.scope === 'usa') q.set('game', 'usa')
+  else q.delete('game')
   const str = q.toString()
   return str ? '?' + str : ''
 }
