@@ -73,6 +73,16 @@ export function selectSentence(d: OlympicsData, s: AppState): { lead: string; de
 }
 
 export interface Lift { text: string; direction: 'up' | 'down' | 'none' }
+
+export const points = (v: number): string => `${v > 0 ? '+' : v < 0 ? '\u2212' : ''}${Math.abs(v).toFixed(1)}`
+
+/** Change in a share, in points. No change gets no arrow, and a tiny one never prints as 0.0. */
+export function pointsTag(away: number, home: number): Lift {
+  const d = home - away
+  if (Math.abs(d) < 1e-9) return { text: 'SAME SHARE', direction: 'none' }
+  return { text: `${Math.abs(d) < 0.05 ? '<0.1' : points(d)} points`, direction: d > 0 ? 'up' : 'down' }
+}
+
 export function liftTag(away: number | null, home: number, metric: Medal, unit: Unit): Lift {
   const noun = metric === 'total' ? 'MEDALS' : metric.toUpperCase()
   if (away === null) return { text: 'NOTHING TO COMPARE', direction: 'none' }

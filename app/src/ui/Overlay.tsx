@@ -1,5 +1,5 @@
 import type { CSSProperties, ReactNode } from 'react'
-import { fmt, liftTag, type Lift } from '../copy/sentences.ts'
+import { fmt, liftTag, points, pointsTag, type Lift } from '../copy/sentences.ts'
 import {
   gameById, METALS, sampleWins, selectJudgeView, selectPodiumView, selectSlice, selectSwitchView, selectWall, shortCity, shortYear,
   timeline, VERDICT_COPY, type GroupAverage, type GroupChange, type Values,
@@ -193,8 +193,6 @@ function LuckAnnos({ spec }: { spec: StageSpec }) {
   )
 }
 
-const points = (v: number) => `${v > 0 ? '+' : v < 0 ? '\u2212' : ''}${Math.abs(v).toFixed(1)}`
-
 function JudgeAnnos({ spec }: { spec: StageSpec }) {
   const { data, state, layout: l } = useApp()
   const v = selectJudgeView(data, state)
@@ -210,7 +208,7 @@ function JudgeAnnos({ spec }: { spec: StageSpec }) {
           <>
             <p className="judge-line num"><span>{g.away.toFixed(1)}%</span><i>→</i><b data-live={home}><Num value={home ? g.home : g.away} format={(n) => `${n.toFixed(1)}%`} /></b></p>
             <p className="mono label-xs">{home ? `${g.homeHost} of ${g.homeAwarded} medals` : `${g.awayHost} of ${g.awayAwarded} medals`}</p>
-            {home ? <Tag lift={{ text: `${points(g.home - g.away)} points`, direction: g.home > g.away ? 'up' : 'down' }} /> : <Tag quiet lift={{ text: 'SAME AS AWAY', direction: 'none' }} />}
+            {home ? <Tag lift={pointsTag(g.away, g.home)} /> : <Tag quiet lift={{ text: 'SAME AS AWAY', direction: 'none' }} />}
           </>
         ) : (
           <>
