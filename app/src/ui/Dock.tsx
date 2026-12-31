@@ -139,12 +139,12 @@ function HostPicker({ aggregates, plain }: { aggregates: boolean; plain?: string
           <div className="options">
             {aggregates && (
               <>
-                <button type="button" data-testid="game-option-all" data-state={state.scope === 'all' ? 'selected' : 'idle'} onClick={() => choose(() => dispatch({ type: 'SELECT_SCOPE', scope: 'all' }))}><b>All 55 Hosts</b><span>average</span></button>
-                <button type="button" data-testid="game-option-usa" data-state={state.scope === 'usa' ? 'selected' : 'idle'} onClick={() => choose(() => dispatch({ type: 'SELECT_SCOPE', scope: 'usa' }))}><b>USA</b><span>{usaGames(data).length} hostings</span></button>
+                <button type="button" data-testid="game-option-all" data-state={state.scope === 'all' ? 'selected' : 'idle'} aria-pressed={state.scope === 'all'} onClick={() => choose(() => dispatch({ type: 'SELECT_SCOPE', scope: 'all' }))}><b>All 55 Hosts</b><span>average</span></button>
+                <button type="button" data-testid="game-option-usa" data-state={state.scope === 'usa' ? 'selected' : 'idle'} aria-pressed={state.scope === 'usa'} onClick={() => choose(() => dispatch({ type: 'SELECT_SCOPE', scope: 'usa' }))}><b>USA</b><span>{usaGames(data).length} hostings</span></button>
               </>
             )}
             {timeline(data).toReversed().map((g) => (
-              <button key={g.id} type="button" data-testid={`game-option-${g.id}`} data-state={single && g.id === state.gameId ? 'selected' : 'idle'}
+              <button key={g.id} type="button" data-testid={`game-option-${g.id}`} data-state={single && g.id === state.gameId ? 'selected' : 'idle'} aria-pressed={single && g.id === state.gameId}
                 aria-label={`${g.city} ${g.year}, ${g.country}, ${g.season}`} onClick={() => choose(() => dispatch({ type: 'SELECT_GAME', gameId: g.id }))}>
                 <Icon name={g.season === 'summer' ? 'sun' : 'snow'} size={13} /><b className="num">{g.year}</b><span>{g.city}</span>
               </button>

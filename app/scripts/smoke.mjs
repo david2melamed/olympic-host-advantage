@@ -285,6 +285,30 @@ const PARTS = {
     await desk.done()
   },
 
+  /** The list is long: it must open at the current choice and say which one that is, not only colour it. */
+  async picker() {
+    for (const [device, options] of [['desktop', REDUCED], ['phone', { ...PHONE, reducedMotion: 'reduce' }]]) {
+      const t = await open(`picker ${device}`, options)
+      const pressed = () => t.page.locator('[role=dialog] [aria-pressed=true]').evaluateAll((all) => all.map((e) => e.dataset.testid))
+      const focused = () => t.page.evaluate(() => document.activeElement?.getAttribute('data-testid'))
+      for (const [query, want] of [['?game=1896-summer', '1896-summer'], ['?mode=podium&game=1936-winter', '1936-winter'], ['?game=usa', 'usa'], ['?', 'all']]) {
+        await t.go(`${query}${query.length > 1 ? '&' : ''}renderer=2d`)
+        await t.id('game-picker').press('Enter')
+        await t.page.getByRole('dialog').waitFor()
+        await t.page.waitForTimeout(100)
+        const name = `game-option-${want}`
+        t.equal(await pressed(), [name], `${want}: only the current choice is announced as chosen`)
+        t.equal(await focused(), name, `${want}: the list opens on the current choice`)
+        const seen = await t.id(name).evaluate((e) => { const a = e.getBoundingClientRect(); const b = e.closest('[role=dialog]').getBoundingClientRect(); return a.top >= b.top && a.bottom <= b.bottom })
+        t.check(seen, `${want}: the current choice is scrolled into view`)
+        await t.page.keyboard.press('Escape')
+        await t.page.getByRole('dialog').waitFor({ state: 'detached' })
+        t.equal(await focused(), 'game-picker', `${want}: Escape returns to the picker`)
+      }
+      await t.done()
+    }
+  },
+
   async axe() {
     for (const [device, options] of [['desktop', REDUCED], ['phone', { ...PHONE, reducedMotion: 'reduce' }]]) {
       const t = await open(`axe ${device}`, options)

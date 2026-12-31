@@ -70,7 +70,9 @@ export function Sheet({ title, onClose, children, wide = false }: { title: strin
   const ref = useRef<HTMLDivElement>(null)
   useEffect(() => {
     const opener = document.activeElement
-    ref.current?.focus()
+    // A list opens on its current choice, which also scrolls it into view. Any other sheet takes focus itself.
+    const current = ref.current?.querySelector<HTMLElement>('.options [aria-pressed="true"]')
+    ;(current ?? ref.current)?.focus()
     return () => { if (opener instanceof HTMLElement && opener.isConnected) opener.focus() }
   }, [])
   return (
