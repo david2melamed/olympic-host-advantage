@@ -6,6 +6,7 @@ export function Lever() {
   const { state, dispatch, layout } = useApp()
   const home = state.switchPos === 'home'
   const drag = useRef<{ x: number; from: number; moved: boolean } | null>(null)
+  /** Drops the click that ends a mouse drag. A touch drag sends no click, so every new press clears it. */
   const swallow = useRef(false)
   const [at, setAt] = useState<number | null>(null)
   const { k, y } = layout.lever
@@ -21,7 +22,8 @@ export function Lever() {
       <span className="plate" data-on={!home}>Guest</span>
       <button type="button" className="housing" data-testid="switch-lever" role="switch" aria-checked={home} data-state={state.switchPos}
         aria-label="Hosting at home" data-dragging={at !== null}
-        onPointerDown={(e) => { drag.current = { x: e.clientX, from: home ? 1 : 0, moved: false }; e.currentTarget.setPointerCapture(e.pointerId) }}
+        onKeyDown={() => { swallow.current = false }}
+        onPointerDown={(e) => { swallow.current = false; drag.current = { x: e.clientX, from: home ? 1 : 0, moved: false }; e.currentTarget.setPointerCapture(e.pointerId) }}
         onPointerMove={(e) => {
           const d = drag.current
           if (!d) return

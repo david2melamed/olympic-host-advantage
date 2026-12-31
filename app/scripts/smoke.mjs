@@ -251,6 +251,40 @@ const PARTS = {
     await t.done()
   },
 
+  /** A mouse drag ends in a click, a touch drag does not. Neither may cost the visitor their next press. */
+  async lever() {
+    const state = (t) => t.attr('switch-lever', 'data-state')
+    const middle = async (t) => { const b = await t.id('switch-lever').boundingBox(); return { x: b.x + b.width / 2, y: b.y + b.height / 2 } }
+
+    const phone = await open('lever phone', { ...PHONE, reducedMotion: 'reduce' })
+    await phone.go('?game=2008-summer&renderer=2d')
+    const cdp = await phone.page.context().newCDPSession(phone.page)
+    const touch = (type, touchPoints) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints })
+    const swipe = async (dx) => {
+      const { x, y } = await middle(phone)
+      await touch('touchStart', [{ x: x - dx / 2, y }])
+      for (let i = 1; i <= 6; i++) await touch('touchMove', [{ x: x - dx / 2 + (dx * i) / 6, y }])
+      await touch('touchEnd', [])
+      await phone.page.waitForTimeout(400)
+    }
+    await swipe(-80); phone.equal(await state(phone), 'away', 'a swipe left is GUEST')
+    await phone.id('switch-lever').tap(); phone.equal(await state(phone), 'home', 'the first tap after a swipe flips')
+    await swipe(-80); phone.equal(await state(phone), 'away', 'a second swipe works')
+    await phone.id('switch-lever').press('Enter'); phone.equal(await state(phone), 'home', 'the first key press after a swipe flips')
+    await phone.done()
+
+    const desk = await open('lever desktop', REDUCED)
+    await desk.go('?game=2008-summer&renderer=2d')
+    const { x, y } = await middle(desk)
+    await desk.page.mouse.move(x + 35, y)
+    await desk.page.mouse.down()
+    await desk.page.mouse.move(x - 35, y, { steps: 6 })
+    await desk.page.mouse.up()
+    desk.equal(await state(desk), 'away', 'the click that ends a mouse drag does not flip it back')
+    await desk.id('switch-lever').click(); desk.equal(await state(desk), 'home', 'and the next click flips')
+    await desk.done()
+  },
+
   async axe() {
     for (const [device, options] of [['desktop', REDUCED], ['phone', { ...PHONE, reducedMotion: 'reduce' }]]) {
       const t = await open(`axe ${device}`, options)
