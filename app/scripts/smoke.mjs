@@ -235,6 +235,16 @@ const PARTS = {
     await press('ArrowRight'); t.equal(await lever(), 'home', 'Right is HOST')
     await press('Space'); t.equal(await lever(), 'away', 'Space flips')
     for (const [k, mode] of [['2', 'podium'], ['3', 'wall'], ['4', 'judge'], ['1', 'switch'], ['l', 'luck']]) { await press(k); t.equal((await t.state()).mode, mode, `${k} opens ${mode}`) }
+    // The Judge averages have no lever, so its keys must not flip one the visitor cannot see.
+    await t.go('?mode=judge&renderer=2d')
+    t.equal(await t.id('switch-lever').count(), 0, 'the Judge averages have no lever')
+    for (const k of ['ArrowLeft', 'Space']) {
+      await press(k)
+      t.equal([(await t.state()).switchPos, new URL(t.page.url()).searchParams.get('pos')], ['home', null], `${k} does nothing without a lever`)
+    }
+    await t.go('?mode=judge&game=2008-summer&renderer=2d')
+    await press('ArrowLeft'); t.equal(await lever(), 'away', 'Left still works on a Judge view with a lever')
+    await t.go('?mode=luck')
     await t.id('details-toggle').click()
     await t.id('details-drawer').waitFor()
     await press('Escape')

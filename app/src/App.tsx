@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'r
 import { selectSentence } from './copy/sentences.ts'
 import { loadOlympicsData } from './data/load.ts'
 import { DEFAULT_STATE, reducer, type AppState, type Mode } from './state/machine.ts'
-import { selectJudgeView, timeline, type WallSort } from './state/selectors.ts'
+import { hasLever, timeline, type WallSort } from './state/selectors.ts'
 import { isNavigation, parseUrl, toSearch } from './state/url.ts'
 import { computeLayout } from './stage/layout.ts'
 import { buildSpec } from './stage/spec.ts'
@@ -35,7 +35,7 @@ function Instrument({ data }: { data: OlympicsData }) {
   const [state, dispatch] = useReducer(reducer, null, () => initialState(data))
   const [sort, setSort] = useState<WallSort>('year')
   const { w, h } = useViewport()
-  const lever = state.mode === 'switch' || (state.mode === 'judge' && selectJudgeView(data, state).kind === 'game')
+  const lever = hasLever(data, state)
   const layout = useMemo(() => computeLayout(w, h, state.mode, lever), [w, h, state.mode, lever])
   // Only fields that change the picture, so opening a drawer never disturbs the medals.
   const { mode, scope, gameId, season, anomalies, metric, unit, baseline, switchPos, luck } = state
@@ -100,14 +100,14 @@ function Instrument({ data }: { data: OlympicsData }) {
       if (e.key.toLowerCase() === 'l') { dispatch({ type: 'SET_MODE', mode: 'luck' }); return }
       const arrow = e.key === 'ArrowLeft' ? -1 : e.key === 'ArrowRight' ? 1 : 0
       if (s.mode === 'podium' && arrow) { step(arrow); return }
-      if (s.mode !== 'switch' && s.mode !== 'judge') return
+      if (!hasLever(data, s)) return
       if (arrow) dispatch({ type: 'FLIP_SWITCH', to: arrow < 0 ? 'away' : 'home' })
       // A focused button already answers Space itself.
       else if (e.key === ' ' && !el?.closest('button,a')) { e.preventDefault(); dispatch({ type: 'FLIP_SWITCH' }) }
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [step])
+  }, [data, step])
 
   const { lead, detail } = selectSentence(data, state)
   const context = useMemo(() => ({ data, state, dispatch, layout, sort, setSort }), [data, state, layout, sort])

@@ -187,6 +187,10 @@ export function selectJudgeView(d: OlympicsData, s: Pick<AppState, 'scope' | 'ga
   return { kind: 'average', reason: !game ? 'all-hosts' : before ? 'no-split' : 'no-before', season, game, judged: avg('judged'), timed: avg('timed') }
 }
 
+/** Whether the view on screen has a lever. The Judge averages compare no two Games, so they have none. */
+export const hasLever = (d: OlympicsData, s: Pick<AppState, 'mode' | 'scope' | 'gameId' | 'season'>): boolean =>
+  s.mode === 'switch' || (s.mode === 'judge' && selectJudgeView(d, s).kind === 'game')
+
 export type TeamView =
   | { state: 'value'; kind: 'game'; before: number; home: number }
   | { state: 'value'; kind: 'average'; ratio: number; hosts: number; bigger: number }
