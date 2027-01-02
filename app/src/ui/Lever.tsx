@@ -22,7 +22,11 @@ export function Lever() {
       <span className="plate" data-on={!home}>Guest</span>
       <button type="button" className="housing" data-testid="switch-lever" role="switch" aria-checked={home} data-state={state.switchPos}
         aria-label="Hosting at home" data-dragging={at !== null}
-        onKeyDown={() => { swallow.current = false }}
+        onKeyDown={(e) => {
+          swallow.current = false
+          // The browser clicks a button again on every repeat of a held Enter.
+          if (e.repeat && e.key === 'Enter') e.preventDefault()
+        }}
         onPointerDown={(e) => { swallow.current = false; drag.current = { x: e.clientX, from: home ? 1 : 0, moved: false }; e.currentTarget.setPointerCapture(e.pointerId) }}
         onPointerMove={(e) => {
           const d = drag.current

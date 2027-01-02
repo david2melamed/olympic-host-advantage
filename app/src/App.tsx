@@ -102,8 +102,8 @@ function Instrument({ data }: { data: OlympicsData }) {
       if (s.mode === 'podium' && arrow) { step(arrow); return }
       if (!hasLever(data, s)) return
       if (arrow) dispatch({ type: 'FLIP_SWITCH', to: arrow < 0 ? 'away' : 'home' })
-      // A focused button already answers Space itself.
-      else if (e.key === ' ' && !el?.closest('button,a')) { e.preventDefault(); dispatch({ type: 'FLIP_SWITCH' }) }
+      // A focused button already answers Space itself. Holding Space is one press, not a flip per repeat.
+      else if (e.key === ' ' && !el?.closest('button,a')) { e.preventDefault(); if (!e.repeat) dispatch({ type: 'FLIP_SWITCH' }) }
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)

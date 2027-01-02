@@ -261,6 +261,25 @@ const PARTS = {
     await t.done()
   },
 
+  /** A held key auto-repeats. One press is one flip, with or without focus on the lever. */
+  async hold() {
+    const t = await open('hold', REDUCED)
+    const lever = () => t.attr('switch-lever', 'data-state')
+    // An even number of key downs, so flipping on every repeat would end where it began.
+    const hold = async (k) => { for (let i = 0; i < 4; i++) await t.page.keyboard.down(k); await t.page.keyboard.up(k); await t.page.waitForTimeout(120) }
+    await t.go('?game=2008-summer&renderer=2d')
+    await hold('Space'); t.equal(await lever(), 'away', 'holding Space flips once')
+    await t.go('?game=2008-summer&renderer=2d')
+    await t.id('switch-lever').focus()
+    await hold('Enter'); t.equal(await lever(), 'away', 'holding Enter on the lever flips once')
+    await t.go('?game=2008-summer&renderer=2d')
+    await t.id('switch-lever').focus()
+    await hold('Space'); t.equal(await lever(), 'away', 'holding Space on the lever flips once')
+    await t.go('?mode=podium&game=2008-summer&renderer=2d')
+    await hold('ArrowRight'); t.equal((await t.state()).gameId, '2016-summer', 'holding an arrow still runs through the Games')
+    await t.done()
+  },
+
   /** A mouse drag ends in a click, a touch drag does not. Neither may cost the visitor their next press. */
   async lever() {
     const state = (t) => t.attr('switch-lever', 'data-state')
