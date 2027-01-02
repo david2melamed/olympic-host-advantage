@@ -7,7 +7,15 @@ import {
 export const fmt = (v: number, unit: Unit, averaged = false): string =>
   unit === 'share' ? `${v.toFixed(1)}%` : averaged ? v.toFixed(1) : Number.isInteger(v) ? String(v) : v.toFixed(1)
 
-export const medalWord = (m: Medal, n = 2): string => (m === 'total' ? (n === 1 ? 'medal' : 'medals') : m === 'gold' ? (n === 1 ? 'gold' : 'golds') : m)
+/** Short labels for a wall tile. Shares get only the decimals needed to keep a real change from reading as no change. */
+export function wallLabels(before: number | null, home: number, unit: Unit): { before: string | null; home: string } {
+  let digits = 0
+  if (before !== null && Math.abs(home - before) > 1e-9) while (digits < 3 && before.toFixed(digits) === home.toFixed(digits)) digits++
+  const f = (v: number) => (unit === 'share' ? `${v.toFixed(digits)}%` : fmt(v, unit))
+  return { before: before === null ? null : f(before), home: f(home) }
+}
+
+export const medalWord =(m: Medal, n = 2): string => (m === 'total' ? (n === 1 ? 'medal' : 'medals') : m === 'gold' ? (n === 1 ? 'gold' : 'golds') : m)
 const metalNoun = (m: Medal) => (m === 'total' ? 'medals' : m)
 
 const OPENING = { 'not-luck': 'Yes.', 'probably-not-luck': 'Probably.', 'could-be-luck': 'Hard to say.' } as const

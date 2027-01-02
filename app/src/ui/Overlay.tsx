@@ -1,5 +1,5 @@
 import type { CSSProperties, ReactNode } from 'react'
-import { fmt, liftTag, points, pointsTag, type Lift } from '../copy/sentences.ts'
+import { fmt, liftTag, points, pointsTag, wallLabels, type Lift } from '../copy/sentences.ts'
 import {
   gameById, METALS, sampleWins, selectJudgeView, selectPodiumView, selectSlice, selectSwitchView, selectWall, shortCity, shortYear,
   timeline, VERDICT_COPY, type GroupAverage, type GroupChange, type Values,
@@ -243,7 +243,6 @@ function Wall() {
   const tiles = selectWall(data, state, sort)
   const at = new Map(tiles.map((t, i) => [t.game.id, { t, i }]))
   const x = selectSlice(data, state)
-  const f = (v: number) => (state.unit === 'share' ? `${Math.round(v)}%` : Number.isInteger(v) ? String(v) : v.toFixed(1))
   return (
     <div data-testid="wall-grid" data-counted={x.n} data-more={x.more} data-same={x.same} data-fewer={x.fewer} role="group" aria-label="55-Host Wall">
       {timeline(data).map((g) => {
@@ -251,13 +250,14 @@ function Wall() {
         if (!hit) return null
         const { t, i } = hit
         const c = wallCell(l, i)
-        const words = t.before === null ? `${f(t.home)} at home, nothing to compare` : `${f(t.before)} before, ${f(t.home)} at home`
+        const label = wallLabels(t.before, t.home, state.unit)
+        const words = label.before === null ? `${label.home} at home, nothing to compare` : `${label.before} before, ${label.home} at home`
         return (
           <button key={g.id} type="button" className="tile" data-testid={`wall-tile-${g.id}`} data-outcome={t.outcome} data-counted={t.counted}
             data-before={t.before ?? ''} data-home={t.home}
             style={{ transform: `translate(${c.left}px, ${c.top}px)`, width: c.w, height: c.h, ['--label' as string]: `${c.label}px` }} onClick={() => dispatch({ type: 'OPEN_FROM_WALL', gameId: g.id })}>
             <span className="tile-label" style={{ height: c.label }}>
-              <span className="tile-nums num" aria-hidden="true"><i>{t.before === null ? '–' : f(t.before)}</i><b>{f(t.home)}</b></span>
+              <span className="tile-nums num" aria-hidden="true"><i>{label.before ?? '–'}</i><b>{label.home}</b></span>
               <span className="mono tile-name">{l.mobile ? g.noc : shortCity(g.city)} {shortYear(g.year)}</span>
             </span>
             <span className="sr-only">{`, ${g.city} ${g.year}, ${g.country}: ${words}${t.counted ? '' : ', not counted'}`}</span>
